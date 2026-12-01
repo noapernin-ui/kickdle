@@ -134,8 +134,15 @@ allGroups = progress.all_groups || [];
 
 
 // Afficher les joueurs
+// Afficher les joueurs
 function renderPlayers() {
     grid.innerHTML = "";
+
+    // Si la partie est terminée, ne plus afficher les joueurs
+    if (gameOver) {
+        updateInterface();
+        return;
+    }
 
     players.forEach(player => {
         const button = document.createElement("button");
