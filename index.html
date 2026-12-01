@@ -5,7 +5,12 @@
 <meta name="description" content="KICKDLE — Your daily football challenge.">
 <title>KICKDLE — Your daily football challenge</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js" defer></script>
+<script src="data.js" defer></script>
+<script src="script.js" defer></script>
 </head><body><div class="page-shell">
 <header class="site-header">
 <a class="brand" href="index.html"><span>KICK</span><b>DLE</b></a>
@@ -18,7 +23,7 @@
 <p data-en="Four games. New challenges every day. How well do you know football?" data-fr="Quatre jeux. De nouveaux défis chaque jour. Connaissez-vous vraiment le football ?">Four games. New challenges every day. How well do you know football?</p></section>
 <section class="games"><div class="section-heading"><h2 data-en="Today's games" data-fr="Les jeux du jour">Today's games</h2><span id="today-date"></span></div>
 <div class="grid">
-<a class="game-card" href="#"><span class="icon connections"><i></i><i></i><i></i><i></i></span><span class="copy"><strong>Connections</strong><small data-en="Find the four hidden groups of players." data-fr="Trouvez les quatre groupes de joueurs cachés.">Find the four hidden groups of players.</small></span><b class="arrow">↗</b></a>
+<a class="game-card" href="connections.html"><span class="icon connections"><i></i><i></i><i></i><i></i></span><span class="copy"><strong>Connections</strong><small data-en="Find the four hidden groups of players." data-fr="Trouvez les quatre groupes de joueurs cachés.">Find the four hidden groups of players.</small></span><b class="arrow">↗</b></a>
 <a class="game-card" href="#"><span class="icon icon-magic" aria-hidden="true">▦</span><span class="copy"><strong>Magic Square</strong><small data-en="Complete the grid with the right players." data-fr="Complétez la grille avec les bons joueurs.">Complete the grid with the right players.</small></span><b class="arrow">↗</b></a>
 <a class="game-card" href="#"><span class="icon icon-journey" aria-hidden="true">👕</span><span class="copy"><strong>Player Journey</strong><small data-en="Guess the player from their career path." data-fr="Devinez le joueur grâce à son parcours.">Guess the player from their career path.</small></span><b class="arrow">↗</b></a>
 <a class="game-card" href="#"><span class="icon icon-target" aria-hidden="true">🎯</span><span class="copy"><strong>Goal Target</strong><small data-en="Get as close as you can without going over." data-fr="Approchez-vous du total sans le dépasser.">Get as close as you can without going over.</small></span><b class="arrow">↗</b></a>

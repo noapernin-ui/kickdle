@@ -73,3 +73,10 @@ footer{display:flex;justify-content:space-between;align-items:center;min-height:
   .archive small { display: none; }
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Agrandir les petits titres verts */
+/* Agrandir les petits titres verts */
+.eyebrow {
+    font-size: clamp(14px, 2vw, 21px);
+    letter-spacing: 0.18em;
+}

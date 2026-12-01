@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="KICKDLE Connections - Find the four hidden groups of football players.">
+
+    <title>Connections - KICKDLE</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="connections.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="connections.js" defer></script>
+</head>
+
+<body>
+    <div class="page-shell">
+
+        <header class="site-header">
+            <a class="brand" href="index.html">
+                <span>KICK</span><b>DLE</b>
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#archive">Archive</a>
+            </nav>
+
+            <button id="language-switch" type="button">EN</button>
+        </header>
+
+        <main class="connections-page">
+
+            <section class="connections-heading">
+                <p class="eyebrow">DAILY FOOTBALL GAME</p>
+                <h1>Connections</h1>
+                <p>Find the four hidden groups of football players.</p>
+            </section>
+
+            <section class="game-instructions">
+                <p>
+                    Find four groups of four players sharing something in common.
+                </p>
+                <p>
+                    You have <strong>3 mistakes</strong> allowed.
+                </p>
+            </section>
+
+            <section class="game-status">
+                <div>
+                    <span>Errors</span>
+                    <strong id="mistakes">0 / 3</strong>
+                </div>
+
+                <div>
+                    <span>Groups found</span>
+                    <strong id="groups-found">0 / 4</strong>
+                </div>
+            </section>
+
+            <section id="solved-groups" class="solved-groups"></section>
+
+            <section id="players-grid" class="players-grid">
+                <p id="loading-message">Loading today's puzzle...</p>
+            </section>
+
+            <p id="game-message" class="game-message" aria-live="polite"></p>
+
+            <div class="game-actions">
+                <button id="shuffle-button" type="button">Shuffle</button>
+                <button id="deselect-button" type="button">Deselect all</button>
+                <button id="submit-button" type="button" disabled>
+                    Submit
+                </button>
+            </div>
+
+        </main>
+<section class="statistics-section">
+    <h2 id="chart-title">Today's results</h2>
+    <p id="chart-description">Distribution of completed games</p>
+
+    <div id="results-chart" class="results-chart">
+        <p>Loading statistics...</p>
+    </div>
+</section>
+        <footer>
+            <span>© <b id="year"></b> KICKDLE</span>
+            <span>Play every day. No account needed.</span>
+        </footer>
+
+    </div>
+</body>
+</html>
