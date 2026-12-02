@@ -80,3 +80,16 @@ footer{display:flex;justify-content:space-between;align-items:center;min-height:
     font-size: clamp(14px, 2vw, 21px);
     letter-spacing: 0.18em;
 }
+
+/* Centrage de l'icône Player Journey */
+.icon-journey {
+    display: grid;
+    place-items: center;
+}
+
+.journey-shirt {
+    display: block;
+    font-size: 29px;
+    line-height: normal;
+    transform: translateY(-7px);
+}

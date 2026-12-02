@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Journey - KICKDLE</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="player-journey.css">
+</head>
+
+<body>
+    <header class="pj-header">
+    <a href="index.html" class="pj-logo">KICK<span>DLE</span></a>
+    <button id="language-switch" type="button">FR</button>
+</header>
+
+    <main class="pj-container">
+        <section class="pj-intro">
+            <p class="pj-category" data-en="DAILY GAME">JEU QUOTIDIEN</p>
+<h1>Player Journey</h1>
+<p class="pj-description"
+   data-en="Find the mystery player from their club career. The fewer clubs you reveal, the better your result!">
+    Retrouvez le joueur mystère à partir de son parcours en club.
+    Moins vous révélez de clubs, meilleur est votre résultat !
+</p>
+        </section>
+
+        <section class="pj-game">
+
+            <div class="pj-progress-section">
+                <div class="pj-progress-label">
+                    <span>Progression des indices</span>
+                    <strong id="progress-text">1 / 6</strong>
+                </div>
+
+                <div class="pj-progress-track">
+                    <div id="progress-fill" class="pj-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="pj-career-header">
+                <h2>Parcours du joueur</h2>
+                <span id="passages-count">6 passages</span>
+            </div>
+
+            <div id="clubs-list" class="pj-clubs-list">
+                <p class="pj-loading">Chargement du joueur mystère...</p>
+            </div>
+
+            <button id="reveal-button" class="pj-reveal-button" disabled>
+                Révéler le prochain club
+            </button>
+
+            <div class="pj-guess-section">
+                <h2>Qui est ce joueur ?</h2>
+
+                <form id="guess-form">
+                    <div class="pj-autocomplete">
+    <input
+        type="text"
+        id="guess-input"
+        placeholder="Rechercher un joueur..."
+        autocomplete="off"
+        required
+    >
+
+    <div id="suggestions-list" class="pj-suggestions"></div>
+</div>
+
+                    <button type="submit" id="guess-button">
+                        Valider
+                    </button>
+                </form>
+
+                <p id="game-message" class="pj-message" aria-live="polite"></p>
+            </div>
+
+            <button id="give-up-button" class="pj-give-up">
+                Abandonner
+            </button>
+
+            <div id="result-section" class="pj-result hidden">
+                <p id="result-status"></p>
+                <h2 id="result-player"></h2>
+                <button onclick="window.location.href='index.html'">
+                    Retour à l'accueil
+                </button>
+            </div>
+
+        </section>
+<section id="stats-section" class="pj-stats">
+    <div class="pj-stats-header">
+        <h2>Statistiques du jour</h2>
+        <p><strong id="stats-total">0</strong> joueurs ont terminé le jeu</p>
+    </div>
+
+    <div id="stats-chart" class="pj-stats-chart">
+        <p class="pj-loading">Chargement des statistiques...</p>
+    </div>
+</section>
+        <p class="pj-footer">
+            Un nouveau joueur mystère chaque jour.
+        </p>
+    </main>
+
+<div id="give-up-modal" class="pj-modal hidden">
+    <div class="pj-modal-overlay"></div>
+
+    <div class="pj-modal-card">
+        <div class="pj-modal-icon">?</div>
+
+        <h2>Tu souhaites abandonner ?</h2>
+
+        <p>
+            Tu es sûr de vouloir arrêter cette partie ?
+            Le joueur mystère sera révélé et tu ne pourras plus rejouer aujourd'hui.
+        </p>
+
+        <div class="pj-modal-actions">
+            <button id="cancel-give-up" class="pj-modal-cancel">
+                Continuer à jouer
+            </button>
+
+            <button id="confirm-give-up" class="pj-modal-confirm">
+                Abandonner
+            </button>
+        </div>
+    </div>
+</div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="player-journey.js"></script>
+</body>
+</html>
