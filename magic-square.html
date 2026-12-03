@@ -1,0 +1,231 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="KICKDLE — Your daily football challenge.">
+
+  <title>Magic Square — KICKDLE</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="magic-square.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js" defer></script>
+  <script src="magic-square.js" defer></script>
+</head>
+
+<body>
+<div class="page-shell">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span>KICK</span><b>DLE</b>
+    </a>
+
+    <nav>
+      <a data-en="Home" data-fr="Accueil" href="index.html">Home</a>
+      <a data-en="Archive" data-fr="Archives" href="index.html#archive">Archive</a>
+    </nav>
+
+    <button id="language-switch" type="button">EN</button>
+  </header>
+
+  <main class="ms-main">
+
+    <!-- TITRE DU JEU -->
+    <section class="ms-heading">
+      <p class="eyebrow"
+         data-en="DAILY GAME"
+         data-fr="JEU QUOTIDIEN">
+        DAILY GAME
+      </p>
+
+      <h1>Magic <em>Square</em></h1>
+
+      <p
+        data-en="Find a player for every club and nationality combination."
+        data-fr="Trouvez un joueur pour chaque combinaison club et nationalité.">
+        Find a player for every club and nationality combination.
+      </p>
+    </section>
+
+    <!-- SCORE ET PROGRESSION -->
+    <div class="ms-toolbar">
+
+      <div>
+        <span class="ms-label"
+              data-en="YOUR SCORE"
+              data-fr="VOTRE SCORE">
+          YOUR SCORE
+        </span>
+        <strong id="ms-score">0</strong>
+      </div>
+
+      <div>
+        <span class="ms-label"
+              data-en="CELLS FOUND"
+              data-fr="CASES TROUVÉES">
+          CELLS FOUND
+        </span>
+        <strong id="ms-progress">0/9</strong>
+      </div>
+
+      <button
+        id="ms-abandon"
+        class="ms-secondary"
+        type="button"
+        disabled
+        data-en="Give up"
+        data-fr="Abandonner">
+        Give up
+      </button>
+
+    </div>
+
+    <!-- MESSAGE DE STATUT -->
+    <div
+      id="ms-status"
+      class="ms-status"
+      role="status"
+      aria-live="polite">
+    </div>
+
+    <!-- GRILLE -->
+    <div class="ms-board-wrap">
+      <div id="ms-board" class="ms-board"></div>
+    </div>
+
+    <!-- BAS DE PAGE DU JEU -->
+    <section class="ms-bottom">
+
+      <div class="ms-legend"></div>
+
+      <!-- RÉSULTAT FINAL -->
+      <div id="ms-result" class="ms-result" hidden>
+        <h2
+          data-en="Game finished"
+          data-fr="Partie terminée">
+          Game finished
+        </h2>
+
+        <p id="ms-result-text"></p>
+
+        <button
+          id="ms-replay"
+          type="button"
+          class="ms-primary"
+          data-en="Back to home"
+          data-fr="Retour à l'accueil">
+          Back to home
+        </button>
+      </div>
+
+      <!-- STATISTIQUES -->
+      <div class="ms-stats" id="ms-stats"></div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© <b id="year"></b> KICKDLE</span>
+    <span>EN · FR</span>
+  </footer>
+
+</div>
+
+<!-- MODALE DE RECHERCHE DE JOUEUR -->
+<div id="ms-modal" class="ms-modal" hidden>
+
+  <div class="ms-modal-backdrop" data-close="true"></div>
+
+  <section class="ms-dialog" role="dialog" aria-modal="true">
+
+    <button
+      id="ms-close"
+      class="ms-close"
+      type="button"
+      aria-label="Close">
+      ×
+    </button>
+
+    <p class="ms-dialog-kicker" id="ms-cell-context"></p>
+
+    <h2
+      data-en="Choose a player"
+      data-fr="Choisissez un joueur">
+      Choose a player
+    </h2>
+
+    <p
+      class="ms-dialog-hint"
+      data-en="Type at least two letters to search."
+      data-fr="Saisissez au moins deux lettres pour rechercher.">
+      Type at least two letters to search.
+    </p>
+
+    <input
+      id="ms-search"
+      type="search"
+      autocomplete="off"
+      placeholder="Search a player..."
+      aria-label="Search a player">
+
+    <div id="ms-suggestions" class="ms-suggestions"></div>
+
+    <p id="ms-search-message" class="ms-search-message"></p>
+
+  </section>
+</div>
+
+<!-- MODALE DE CONFIRMATION D'ABANDON -->
+<div id="ms-confirm-modal" class="ms-confirm-modal" hidden>
+
+  <div class="ms-confirm-backdrop"></div>
+
+  <section class="ms-confirm-dialog" role="dialog" aria-modal="true">
+
+    <div class="ms-confirm-icon">?</div>
+
+    <h2
+      data-en="Do you want to give up?"
+      data-fr="Tu souhaites abandonner ?">
+      Tu souhaites abandonner ?
+    </h2>
+
+    <p
+      data-en="Are you sure you want to stop this game? Empty cells will score zero points."
+      data-fr="Es-tu sûr de vouloir arrêter cette partie ? Les cases restantes compteront zéro point.">
+      Es-tu sûr de vouloir arrêter cette partie ?
+      Les cases restantes compteront zéro point.
+    </p>
+
+    <button
+      id="ms-confirm-continue"
+      class="ms-confirm-continue"
+      type="button"
+      data-en="Continue playing"
+      data-fr="Continuer à jouer">
+      Continuer à jouer
+    </button>
+
+    <button
+      id="ms-confirm-giveup"
+      class="ms-confirm-giveup"
+      type="button"
+      data-en="Give up"
+      data-fr="Abandonner">
+      Abandonner
+    </button>
+
+  </section>
+</div>
+
+</body>
+</html>

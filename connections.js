@@ -1,4 +1,4 @@
-
+let combinationResult = null;
 // =====================================
 // KICKDLE - CONNECTIONS
 // =====================================
@@ -43,7 +43,7 @@ function shuffleArray(array) {
 
 
 // Charger la grille du jour
-
+let cachedDailyPuzzle = null;
 // Charger la grille et restaurer la progression
 async function loadPuzzle() {
     try {
@@ -51,19 +51,26 @@ async function loadPuzzle() {
         grid.innerHTML = "<p>Loading today's puzzle...</p>";
 
         // 1. Récupérer le puzzle du jour
-        const { data, error } = await supabaseClient.rpc(
-            "get_connections_daily_puzzle"
-        );
+        // 1. Récupérer le puzzle du jour depuis le cache ou Supabase
+let puzzle = cachedDailyPuzzle;
 
-        if (error) throw error;
+if (!puzzle) {
+    const { data, error } = await supabaseClient.rpc(
+        "get_connections_daily_puzzle"
+    );
 
-        if (!data || data.length === 0) {
-            grid.innerHTML = "<p>No puzzle available today.</p>";
-            return;
-        }
+    if (error) throw error;
 
-        const puzzle = data[0];
-            puzzleDate = puzzle.puzzle_date;
+    if (!data || data.length === 0) {
+        grid.innerHTML = "<p>No puzzle available today.</p>";
+        return;
+    }
+
+    puzzle = data[0];
+    cachedDailyPuzzle = puzzle;
+}
+
+puzzleDate = puzzle.puzzle_date;
 
         // 2. Récupérer la progression du joueur
         const { data: progress, error: progressError } =
@@ -238,30 +245,14 @@ deselectButton.addEventListener("click", () => {
 // Valider une combinaison
 submitButton.addEventListener("click", submitAnswer);
 
-async function loadFinalGroups() {
-    const { data, error } = await supabaseClient.rpc(
-        "get_connections_progress",
-        {
-            p_player_id: getAnonymousPlayerId(),
-            p_puzzle_date: puzzleDate
-        }
-    );
-
-    if (error) {
-        console.error("Erreur récupération des groupes :", error);
-        return;
-    }
-
-    allGroups = data.all_groups || [];
-    revealMissingGroups();
-}
-
 async function submitAnswer() {
     if (selectedPlayers.length !== 4 || gameOver) return;
 
     submitButton.disabled = true;
-    messageElement.textContent = "Checking...";
-messageElement.className = "game-message";
+combinationResult = null;
+    // Effacer l'ancien message
+    messageElement.textContent = "";
+    messageElement.className = "game-message";
 
     try {
         const { data, error } = await supabaseClient.rpc(
@@ -276,14 +267,22 @@ messageElement.className = "game-message";
         if (error) throw error;
 
         if (data.already_found) {
-            messageElement.textContent = "This group has already been found.";
+            messageElement.textContent = currentLanguage === "fr"
+                ? "Ce groupe a déjà été trouvé."
+                : "This group has already been found.";
+
+            messageElement.className = "game-message wrong-combination";
             selectedPlayers = [];
             renderPlayers();
             return;
         }
 
         if (data.already_used_players) {
-            messageElement.textContent = "Some players have already been used.";
+            messageElement.textContent = currentLanguage === "fr"
+                ? "Certains joueurs ont déjà été utilisés."
+                : "Some players have already been used.";
+
+            messageElement.className = "game-message wrong-combination";
             selectedPlayers = [];
             renderPlayers();
             return;
@@ -304,26 +303,37 @@ messageElement.className = "game-message";
             players = players.filter(
                 player => !solvedIds.includes(Number(player.player_id))
             );
+combinationResult = "correct";
+            messageElement.textContent = currentLanguage === "fr"
+                ? "✓ Bonne combinaison !"
+                : "✓ Correct combination!";
 
-            messageElement.textContent = "Correct! Well done!";
+            messageElement.className = "game-message correct-combination";
             selectedPlayers = [];
 
             if (data.completed) {
-    gameOver = true;
+                gameOver = true;
 
-    messageElement.textContent =
-        currentLanguage === "fr"
-            ? "🏆 Félicitations ! Tu as trouvé les quatre groupes !"
-            : "🏆 Congratulations! You found all four groups!";
+                messageElement.textContent =
+                    currentLanguage === "fr"
+                        ? "🏆 Félicitations ! Tu as trouvé les quatre groupes !"
+                        : "🏆 Congratulations! You found all four groups!";
 
-    messageElement.className = "game-message victory-banner";
+                messageElement.className = "game-message victory-banner";
 
-    await loadFinalGroups();
-    await loadResultsDistribution();
-}
+                allGroups = data.all_groups || [];
+                revealMissingGroups();
+                await loadResultsDistribution();
+            }
 
         } else {
             selectedPlayers = [];
+combinationResult = "wrong";
+            messageElement.textContent = currentLanguage === "fr"
+                ? "✕ Mauvaise combinaison !"
+                : "✕ Wrong combination!";
+
+            messageElement.className = "game-message wrong-combination";
 
             if (data.game_over) {
     gameOver = true;
@@ -335,7 +345,12 @@ messageElement.className = "game-message";
 
     messageElement.className = "game-message defeat-banner";
 
-    await loadFinalGroups();
+    // Récupérer les quatre groupes renvoyés par Supabase
+    allGroups = data.all_groups || [];
+
+    // Afficher les groupes trouvés et non trouvés
+    revealMissingGroups();
+
     await loadResultsDistribution();
 }
         }
@@ -344,7 +359,12 @@ messageElement.className = "game-message";
 
     } catch (error) {
         console.error("Error submitting answer:", error);
-        messageElement.textContent = "An error occurred. Please try again.";
+
+        messageElement.textContent = currentLanguage === "fr"
+            ? "Une erreur est survenue. Réessaie."
+            : "An error occurred. Please try again.";
+
+        messageElement.className = "game-message wrong-combination";
         submitButton.disabled = false;
     }
 }
@@ -424,7 +444,7 @@ let currentLanguage = localStorage.getItem("kickdle-language") || "en";
 
 const translations = {
     en: {
-        eyebrow: "DAILY FOOTBALL GAME",
+        eyebrow: "DAILY GAME",
         subtitle: "Find the four hidden groups of football players.",
         instructions: "Find four groups of four players sharing something in common.",
         mistakesInfo: "You have 3 mistakes allowed.",
@@ -444,7 +464,7 @@ const translations = {
         defeats: "Defeat · 3 mistakes"
     },
     fr: {
-        eyebrow: "JEU DE FOOTBALL QUOTIDIEN",
+        eyebrow: "JEU QUOTIDIEN",
         subtitle: "Trouvez les quatre groupes cachés de joueurs de football.",
         instructions: "Trouvez quatre groupes de quatre joueurs ayant un point commun.",
         mistakesInfo: "Vous avez droit à 3 erreurs.",
@@ -467,6 +487,7 @@ const translations = {
 
 function updateLanguage() {
     const t = translations[currentLanguage];
+
 
     document.documentElement.lang = currentLanguage;
 
@@ -501,6 +522,20 @@ if (gameOver) {
 
     // Traduction des statuts des groupes
     revealMissingGroups();
+}// Traduction du dernier résultat
+if (!gameOver && combinationResult === "correct") {
+    messageElement.textContent = currentLanguage === "fr"
+        ? "✓ Bonne combinaison !"
+        : "✓ Correct combination!";
+
+    messageElement.className = "game-message correct-combination";
+
+} else if (!gameOver && combinationResult === "wrong") {
+    messageElement.textContent = currentLanguage === "fr"
+        ? "✕ Mauvaise combinaison !"
+        : "✕ Wrong combination!";
+
+    messageElement.className = "game-message wrong-combination";
 }
     languageButton.textContent = currentLanguage.toUpperCase();
 }
@@ -511,15 +546,15 @@ languageButton.addEventListener("click", () => {
     localStorage.setItem("kickdle-language", currentLanguage);
 
     updateLanguage();
-    loadResultsDistribution();
+    renderResultsDistribution();
 });
 
 updateLanguage();
 
+let cachedResultsDistribution = null;
 
+// Récupérer les statistiques depuis Supabase
 async function loadResultsDistribution() {
-    const chart = document.getElementById("results-chart");
-
     const today = new Date().toLocaleDateString("en-CA", {
         timeZone: "Europe/Paris"
     });
@@ -531,10 +566,25 @@ async function loadResultsDistribution() {
 
     if (error) {
         console.error("Erreur statistiques :", error);
-        chart.innerHTML = "<p>Unable to load statistics.</p>";
         return;
     }
 
+    // Conserver les données en mémoire
+    cachedResultsDistribution = data;
+
+    // Afficher le graphique
+    renderResultsDistribution();
+}
+
+
+// Afficher les statistiques sans appeler Supabase
+function renderResultsDistribution() {
+    const chart = document.getElementById("results-chart");
+
+    // Aucune donnée disponible
+    if (!cachedResultsDistribution) return;
+
+    const data = cachedResultsDistribution;
     const language = translations[currentLanguage];
 
     document.getElementById("chart-title").textContent =
@@ -577,6 +627,7 @@ async function loadResultsDistribution() {
         `;
     }).join("");
 }
+
 
 loadResultsDistribution();
 

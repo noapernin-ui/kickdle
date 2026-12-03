@@ -1,4 +1,3 @@
-
 .pj-header {
     height: 70px;
     padding: 0 7%;
@@ -29,7 +28,8 @@
 
 .pj-container {
     width: min(680px, 92%);
-    margin: 45px auto;
+    margin: 20px auto 45px;
+    padding-top: 0 !important;
 }
 
 .pj-intro {
@@ -39,9 +39,9 @@
 
 .pj-category {
     color: #16a34a;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
 }
 
 .pj-intro h1 {
@@ -365,6 +365,7 @@
     background: #d1d5db;
     border-radius: 10px;
 }
+
 /* Autocomplétion des joueurs */
 
 .pj-autocomplete {
@@ -524,6 +525,7 @@
         transform: translateY(0) scale(1);
     }
 }
+
 /* ============================= */
 /* STATISTIQUES DU JOUR */
 /* ============================= */
@@ -620,6 +622,7 @@
         font-size: 11px;
     }
 }
+
 /* Bandeau de résultat : victoire / défaite */
 
 .pj-result-banner {
@@ -654,6 +657,7 @@
         transform: scale(1);
     }
 }
+
 .pj-header {
     height: 70px;
     padding: 0 7%;
@@ -674,4 +678,365 @@
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
+}
+
+/* Même typographie que le titre Connections */
+.pj-intro h1 {
+    font-family: inherit;
+    font-size: clamp(40px, 6vw, 56px);
+    font-weight: 900;
+    color: #174b32;
+    letter-spacing: -2px;
+    margin: 0;
+}
+
+/* Ajustement des marges du header */
+/* =====================================
+   HEADER KICKDLE — ALIGNEMENT IDENTIQUE
+   ===================================== */
+
+.site-header {
+    width: calc(100% - 217px) !important;
+    max-width: 1510px !important;
+    min-height: 90px;
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+    background: white;
+    border-bottom: 1px solid #e8eee9;
+}
+
+.site-header .brand {
+    margin: 0 !important;
+    flex-shrink: 0;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    margin: 0 auto;
+}
+
+.site-header nav a {
+    text-decoration: none;
+    color: #78827b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.site-header nav a:hover {
+    color: #174b32;
+}
+
+.site-header #language-switch {
+    margin: 0 !important;
+    flex-shrink: 0;
+}
+
+/* Adaptation mobile */
+@media (max-width: 900px) {
+    .site-header {
+        width: calc(100% - 60px) !important;
+    }
+}
+
+@media (max-width: 500px) {
+    .site-header {
+        width: calc(100% - 24px) !important;
+        min-height: 70px;
+    }
+
+    .site-header nav {
+        gap: 12px;
+    }
+
+    .site-header nav a {
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   STATISTIQUES - STYLE IDENTIQUE À CONNECTIONS
+========================================== */
+
+.pj-stats {
+    width: 100%;
+    max-width: 975px;
+    margin: 55px auto 30px;
+    padding: 45px 38px;
+    box-sizing: border-box;
+
+    background: #f7faf7;
+    border: 1px solid #e3ebe3;
+    border-radius: 22px;
+    box-shadow: none;
+
+    text-align: center;
+}
+
+.pj-stats-header {
+    margin-bottom: 42px;
+    text-align: center;
+}
+
+.pj-stats-header h2 {
+    margin: 0 0 22px;
+    color: #173f2b;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.pj-stats-header p {
+    margin: 0;
+    color: #718078;
+    font-size: 22px;
+}
+
+.pj-stats-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.pj-stat-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 85px;
+    align-items: center;
+    gap: 22px;
+    text-align: left;
+}
+
+.pj-stat-label {
+    color: #294536;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.pj-stat-track {
+    height: 28px;
+    overflow: hidden;
+    background: #e5ece6;
+    border-radius: 20px;
+}
+
+.pj-stat-bar {
+    height: 100%;
+    width: 0;
+    background: #25834c;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.pj-stat-value {
+    color: #173f2b;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Version mobile */
+@media (max-width: 600px) {
+    .pj-stats {
+        padding: 28px 18px;
+    }
+
+    .pj-stats-header h2 {
+        font-size: 26px;
+    }
+
+    .pj-stats-header p {
+        font-size: 16px;
+    }
+
+    .pj-stat-row {
+        grid-template-columns: 105px 1fr 65px;
+        gap: 9px;
+    }
+
+    .pj-stat-label {
+        font-size: 12px;
+    }
+
+    .pj-stat-track {
+        height: 18px;
+    }
+
+    .pj-stat-value {
+        font-size: 12px;
+    }
+
+    .pj-stats-chart {
+        gap: 20px;
+    }
+}
+
+/* Réduire la largeur et la taille du panel des statistiques */
+#stats-section.pj-stats {
+    width: 100% !important;
+    max-width: 700px !important;
+    margin: 45px auto 30px !important;
+    padding: 30px 28px !important;
+    box-sizing: border-box !important;
+}
+
+#stats-section .pj-stats-header {
+    margin-bottom: 30px;
+}
+
+#stats-section .pj-stats-header h2 {
+    font-size: 30px;
+}
+
+#stats-section .pj-stats-header p {
+    font-size: 18px;
+}
+
+/* Réduire l'espacement des lignes */
+#stats-section .pj-stats-chart {
+    gap: 16px;
+}
+
+/* Ajuster les colonnes et les éléments du graphique */
+#stats-section .pj-stat-row {
+    grid-template-columns: 160px minmax(0, 1fr) 75px;
+    gap: 14px;
+}
+
+#stats-section .pj-stat-label {
+    font-size: 16px;
+}
+
+#stats-section .pj-stat-track {
+    height: 24px;
+}
+
+#stats-section .pj-stat-value {
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    #stats-section.pj-stats {
+        max-width: calc(100% - 24px) !important;
+        padding: 24px 16px !important;
+    }
+
+    #stats-section .pj-stats-header h2 {
+        font-size: 25px;
+    }
+
+    #stats-section .pj-stats-header p {
+        font-size: 15px;
+    }
+
+    #stats-section .pj-stat-row {
+        grid-template-columns: 95px minmax(0, 1fr) 65px;
+        gap: 8px;
+    }
+
+    #stats-section .pj-stat-label,
+    #stats-section .pj-stat-value {
+        font-size: 12px;
+    }
+}
+/* ==========================================
+   FOOTER PLAYER JOURNEY
+   Même disposition que CONNECTIONS
+========================================== */
+
+.pj-footer {
+    width: calc(100% - 220px) !important;
+    max-width: 1400px !important;
+
+    margin: 40px auto 0 !important;
+    padding: 28px 0 !important;
+
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+
+    box-sizing: border-box !important;
+    border-top: 1px solid #e8eee9 !important;
+
+    color: #999 !important;
+    font-size: 13px !important;
+}
+.pj-footer span {
+    margin: 0;
+}
+
+.pj-footer b {
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .pj-footer {
+        width: calc(100% - 40px) !important;
+        padding: 25px 0 !important;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 13px !important;
+    }
+}
+/* ==========================================
+   PLAYER JOURNEY — TYPOGRAPHIE STATISTIQUES
+   Harmonisation avec CONNECTIONS
+========================================== */
+
+#stats-section .pj-stats-header h2 {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+}
+
+#stats-section .pj-stats-header p {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+}
+
+#stats-section .pj-stat-label {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+#stats-section .pj-stat-value {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+@media (max-width: 600px) {
+    #stats-section .pj-stats-header h2 {
+        font-size: 23px !important;
+    }
+
+    #stats-section .pj-stats-header p {
+        font-size: 14px !important;
+    }
+
+    #stats-section .pj-stat-label,
+    #stats-section .pj-stat-value {
+        font-size: 12px !important;
+    }
+}
+/* Remonter le contenu de Player Journey */
+main.pj-container {
+    margin-top: 25px !important;
+    padding-top: 0 !important;
+}
+/* Rapprocher fortement Player Journey de JEU QUOTIDIEN */
+.pj-intro .pj-category {
+    margin: 0 0 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+}
+
+.pj-intro h1 {
+    margin: -1px 0 10px !important;
+    line-height: 1.1 !important;
 }

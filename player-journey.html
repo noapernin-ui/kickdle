@@ -11,9 +11,20 @@
 </head>
 
 <body>
-    <header class="pj-header">
-    <a href="index.html" class="pj-logo">KICK<span>DLE</span></a>
-    <button id="language-switch" type="button">FR</button>
+    <header class="site-header">
+    <a class="brand" href="index.html">
+        <span>KICK</span><b>DLE</b>
+    </a>
+
+    <nav>
+        <a data-en="Home" data-fr="Accueil"
+           href="index.html">Accueil</a>
+
+        <a data-en="Archive" data-fr="Archives"
+           href="index.html#archive">Archives</a>
+    </nav>
+
+    <button id="language-switch" type="button">EN</button>
 </header>
 
     <main class="pj-container">
@@ -90,20 +101,34 @@
             </div>
 
         </section>
-<section id="stats-section" class="pj-stats">
-    <div class="pj-stats-header">
-        <h2>Statistiques du jour</h2>
-        <p><strong id="stats-total">0</strong> joueurs ont terminé le jeu</p>
-    </div>
 
-    <div id="stats-chart" class="pj-stats-chart">
-        <p class="pj-loading">Chargement des statistiques...</p>
-    </div>
-</section>
-        <p class="pj-footer">
-            Un nouveau joueur mystère chaque jour.
-        </p>
     </main>
+
+    <section id="stats-section" class="pj-stats">
+        <div class="pj-stats-header">
+            <h2 data-en="Today's results" data-fr="Résultats du jour">
+                Résultats du jour
+            </h2>
+
+            <p data-en="Distribution of completed games"
+               data-fr="Répartition des parties terminées">
+                Répartition des parties terminées
+            </p>
+        </div>
+
+        <div id="stats-chart" class="pj-stats-chart">
+            <p class="pj-loading">Chargement des statistiques...</p>
+        </div>
+    </section>
+
+    <footer class="pj-footer">
+        <span>© <b id="year">2026</b> KICKDLE</span>
+        <span data-en="Play every day. No account needed."
+              data-fr="Jouez chaque jour. Aucun compte nécessaire.">
+            Jouez chaque jour. Aucun compte nécessaire.
+        </span>
+    </footer>
+
 
 <div id="give-up-modal" class="pj-modal hidden">
     <div class="pj-modal-overlay"></div>

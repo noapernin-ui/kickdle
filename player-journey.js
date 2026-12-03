@@ -156,7 +156,13 @@ function applyLanguage() {
     set(".pj-career-header h2", t("career"));
     set(".pj-guess-section h2", t("guessTitle"));
     set(".pj-stats-header h2", t("statsTitle"));
-    set(".pj-footer", t("footer"));
+    const footerText = document.querySelector(".pj-footer span:last-child");
+
+if (footerText) {
+    footerText.textContent = currentLanguage === "en"
+        ? "Play every day. No account needed."
+        : "Jouez chaque jour. Aucun compte nécessaire.";
+}
 
     guessInput.placeholder = t("placeholder");
     guessButton.textContent = t("validate");
@@ -174,23 +180,6 @@ function applyLanguage() {
     cancelGiveUpButton.textContent = t("continue");
     confirmGiveUpButton.textContent = t("confirmGiveUp");
 
-    const statsHeader = document.querySelector(".pj-stats-header p");
-
-    if (statsHeader) {
-        const previousTotal =
-            document.getElementById("stats-total")?.textContent || "0";
-
-        statsHeader.replaceChildren();
-
-        const count = document.createElement("strong");
-        count.id = "stats-total";
-        count.textContent = previousTotal;
-
-        statsHeader.append(
-            count,
-            document.createTextNode(` ${t("playersFinished")}`)
-        );
-    }
 
     if (totalPassages > 0) {
         passagesCount.textContent =
@@ -235,7 +224,6 @@ if (languageSwitch) {
 
 async function loadDailyStats() {
     const statsChart = document.getElementById("stats-chart");
-    const statsTotal = document.getElementById("stats-total");
 
     try {
         const { data, error } = await supabaseClient.rpc(
@@ -249,7 +237,7 @@ async function loadDailyStats() {
             0
         );
 
-        statsTotal.textContent = total;
+        
         statsChart.innerHTML = "";
 
         if (total === 0) {
@@ -284,9 +272,9 @@ async function loadDailyStats() {
             bar.style.width = `${Number(item.percentage)}%`;
 
             const value = document.createElement("span");
-            value.className = "pj-stat-value";
-            value.textContent =
-                `${item.attempts} (${Number(item.percentage)} %)`;
+value.className = "pj-stat-value";
+value.textContent =
+    `${Number(item.percentage)}% (${item.attempts})`;
 
             track.appendChild(bar);
             row.append(label, track, value);

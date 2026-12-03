@@ -669,3 +669,29 @@
     letter-spacing: 0.16em;
     font-weight: 900;
 }
+/* Résultat de la combinaison */
+.game-message.correct-combination {
+    color: #15803d;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.game-message.wrong-combination {
+    color: #dc2626;
+    font-weight: 700;
+    font-size: 17px;
+}
+/* Rapprocher les statistiques et le footer du jeu */
+.connections-page {
+    padding-bottom: 15px !important;
+}
+
+.statistics-section {
+    margin-top: 20px !important;
+    margin-bottom: 15px !important;
+}
+
+/* Réduire l'espace avant le footer */
+footer {
+    margin-top: 10px !important;
+}
