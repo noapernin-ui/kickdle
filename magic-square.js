@@ -616,52 +616,72 @@
   // STATISTIQUES
   // -------------------------
 
-  async function loadStats() {
-    if (!state.puzzle?.puzzle_id) return;
+  
+async function loadStats() {
+    const statsContainer = $("#ms-stats");
 
-    const { data, error } = await supabaseClient.rpc(
-      "get_magic_square_stats",
-      {
-        p_puzzle_id: state.puzzle.puzzle_id
-      }
-    );
-
-    if (error) {
-      console.warn(error);
-      return;
+    if (!state.puzzle?.puzzle_id) {
+        console.warn("Puzzle ID introuvable pour les statistiques.");
+        return;
     }
 
-    const stats = asObject(data);
+    try {
+        const { data, error } = await supabaseClient.rpc(
+            "get_magic_square_stats",
+            {
+                p_puzzle_id: state.puzzle.puzzle_id
+            }
+        );
 
-    const average = stats.average_score;
-    const best = stats.best_score;
-    const completed = stats.games_finished ?? 0;
+        if (error) throw error;
 
-    $("#ms-stats").innerHTML = `
-      <h2>${text("Today's results", "Résultats du jour")}</h2>
+        const stats = asObject(data);
 
-      <div class="ms-stats-grid">
-        <div class="ms-stat-card">
-          <span>${text("Average score", "Score moyen")}</span>
-          <strong>${average != null ? Number(average).toFixed(1) : "—"}</strong>
-          <small>${text("points", "points")}</small>
-        </div>
+        const average = stats.average_score;
+        const best = stats.best_score;
 
-        <div class="ms-stat-card">
-          <span>${text("Best score", "Meilleur score")}</span>
-          <strong>${best != null ? best : "—"}</strong>
-          <small>${text("points", "points")}</small>
-        </div>
-      </div>
+        const played =
+            Number(stats.games_finished ?? 0) +
+            Number(stats.games_abandoned ?? 0);
 
-      <p class="ms-stats-completed">
-        ${completed} ${text(
-          "completed games today",
-          "parties terminées aujourd'hui"
-        )}
-      </p>
-    `;
-  }
+        statsContainer.innerHTML = `
+            <h2>${text("Today's results", "Résultats du jour")}</h2>
+
+            <div class="ms-stats-grid">
+
+                <div class="ms-stat-card">
+                    <span>${text("Average score", "Score moyen")}</span>
+                    <strong>${average != null ? Number(average).toFixed(1) : "—"}</strong>
+                    <small>${text("points", "points")}</small>
+                </div>
+
+                <div class="ms-stat-card">
+                    <span>${text("Best score", "Meilleur score")}</span>
+                    <strong>${best != null ? best : "—"}</strong>
+                    <small>${text("points", "points")}</small>
+                </div>
+
+            </div>
+
+            <p class="ms-stats-completed">
+                ${played} ${text(
+                    "games played today",
+                    "parties jouées aujourd'hui"
+                )}
+            </p>
+        `;
+
+    } catch (error) {
+        console.error("Erreur chargement statistiques :", error);
+        statsContainer.innerHTML = `
+            <p>${text(
+                "Unable to load today's results.",
+                "Impossible de charger les résultats du jour."
+            )}</p>
+        `;
+    }
+}
+
 
   // -------------------------
   // FIN DE PARTIE
