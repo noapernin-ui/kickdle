@@ -13,7 +13,8 @@
     foundCells: [],
     solutionCells: [],
     status: "playing",
-    searchTimer: null
+    searchTimer: null,
+    searchRequest: 0
   };
 
   const text = (en, fr) => state.language === "fr" ? fr : en;
@@ -21,9 +22,155 @@
   const asObject = value =>
     Array.isArray(value) ? (value[0] || {}) : (value || {});
 
-  // -------------------------
+  // =====================================================
+  // NATIONALITÉS ET DRAPEAUX
+  // =====================================================
+
+  const COUNTRY_CODES = {
+    "france": "fr",
+  "français": "fr",
+  "française": "fr",
+  "england": "gb-eng",
+  "angleterre": "gb-eng",
+  "scotland": "gb-sct",
+  "écosse": "gb-sct",
+  "wales": "gb-wls",
+  "pays de galles": "gb-wls",
+  "spain": "es",
+  "espagne": "es",
+  "germany": "de",
+  "allemagne": "de",
+  "italy": "it",
+  "italie": "it",
+  "netherlands": "nl",
+  "pays-bas": "nl",
+  "portugal": "pt",
+  "brazil": "br",
+  "brésil": "br",
+  "argentina": "ar",
+  "argentine": "ar",
+  "belgium": "be",
+  "belgique": "be",
+  "senegal": "sn",
+  "sénégal": "sn",
+  "ivory coast": "ci",
+  "côte d'ivoire": "ci",
+  "morocco": "ma",
+  "maroc": "ma",
+  "cameroon": "cm",
+  "cameroun": "cm",
+  "nigeria": "ng",
+  "nigéria": "ng",
+  "uruguay": "uy",
+  "croatia": "hr",
+  "croatie": "hr",
+  "serbia": "rs",
+  "serbie": "rs",
+  "denmark": "dk",
+  "danemark": "dk",
+  "sweden": "se",
+  "suède": "se",
+  "norway": "no",
+  "norvège": "no",
+  "switzerland": "ch",
+  "suisse": "ch",
+  "austria": "at",
+  "autriche": "at",
+  "poland": "pl",
+  "pologne": "pl",
+  "ukraine": "ua",
+  "turkey": "tr",
+  "turquie": "tr",
+  "ghana": "gh",
+  "japan": "jp",
+  "japon": "jp",
+  "south korea": "kr",
+  "corée du sud": "kr",
+  "united states": "us",
+  "états-unis": "us",
+  "usa": "us",
+  "mexico": "mx",
+  "mexique": "mx",
+  "australia": "au",
+  "australie": "au",
+  "egypt": "eg",
+  "égypte": "eg",
+  "algeria": "dz",
+  "algérie": "dz",
+  "tunisia": "tn",
+  "tunisie": "tn",
+  "mali": "ml",
+  "czech republic": "cz",
+  "république tchèque": "cz",
+  "slovakia": "sk",
+  "slovaquie": "sk",
+  "romania": "ro",
+  "roumanie": "ro",
+  "greece": "gr",
+  "grèce": "gr",
+  "ireland": "ie",
+  "irlande": "ie",
+  "finland": "fi",
+  "finlande": "fi",
+  "iceland": "is",
+  "islande": "is",
+  "russia": "ru",
+  "russie": "ru",
+  "bosnia and herzegovina": "ba",
+  "bosnie-herzégovine": "ba",
+  "montenegro": "me",
+  "monténégro": "me",
+  "slovenia": "si",
+  "slovénie": "si",
+  "colombia": "co",
+  "colombie": "co",
+  "chile": "cl",
+  "chili": "cl",
+  "paraguay": "py",
+  "ecuador": "ec",
+  "équateur": "ec",
+  "peru": "pe",
+  "pérou": "pe",
+  "venezuela": "ve",
+  "canada": "ca",
+  "new zealand": "nz",
+  "nouvelle-zélande": "nz",
+  "south africa": "za",
+  "afrique du sud": "za",
+  "dr congo": "cd",
+  "rd congo": "cd",
+  "angola": "ao",
+  "guinea": "gn",
+  "guinée": "gn",
+  "burkina faso": "bf",
+  "cape verde": "cv",
+  "cap-vert": "cv"
+  };
+
+  function normalizeCountry(country) {
+    return String(country || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  function getFlagUrl(country) {
+    const normalized = normalizeCountry(country);
+    const code = COUNTRY_CODES[normalized];
+
+    if (!code) {
+      console.warn("Magic Square - pays non reconnu :", country);
+      return "";
+    }
+
+    return `https://flagcdn.com/w80/${code}.png`;
+  }
+
+  // =====================================================
   // DATE ET SESSION
-  // -------------------------
+  // =====================================================
 
   function parisDate() {
     return new Intl.DateTimeFormat("en-CA", {
@@ -35,7 +182,9 @@
   }
 
   function uuid() {
-    if (crypto.randomUUID) return crypto.randomUUID();
+    if (crypto.randomUUID) {
+      return crypto.randomUUID();
+    }
 
     return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
       const r = Math.random() * 16 | 0;
@@ -51,14 +200,14 @@
     element.className = "ms-status" + (kind ? " " + kind : "");
   }
 
-  // -------------------------
+  // =====================================================
   // LANGUE
-  // -------------------------
+  // =====================================================
 
   async function updateLanguage() {
     document.documentElement.lang = state.language;
 
-    document.querySelectorAll("[data-en]").forEach(element => {
+    document.querySelectorAll("[data-en][data-fr]").forEach(element => {
       const value = element.dataset[state.language];
 
       if (value !== undefined) {
@@ -67,11 +216,13 @@
     });
 
     const languageButton = $("#language-switch");
+
     if (languageButton) {
       languageButton.textContent = state.language.toUpperCase();
     }
 
     const search = $("#ms-search");
+
     if (search) {
       search.placeholder = text(
         "Search a player...",
@@ -81,16 +232,19 @@
 
     renderBoard();
 
-    await loadStats();
+    // On ne charge les statistiques que si le puzzle existe.
+    if (state.puzzle?.puzzle_id) {
+      await loadStats();
+    }
 
     if (state.status !== "playing" && state.gameId) {
       await showResult();
     }
   }
 
-  // -------------------------
-  // NORMALISATION
-  // -------------------------
+  // =====================================================
+  // NORMALISATION DES DONNÉES
+  // =====================================================
 
   function normalizePuzzle(raw) {
     const puzzle = asObject(raw);
@@ -123,6 +277,7 @@
           nation.country_name ??
           nation.label ??
           nation.nationality ??
+          nation.name ??
           "Nationality"
       }))
     };
@@ -153,44 +308,9 @@
     );
   }
 
-  // -------------------------
-  // DRAPEAUX
-  // -------------------------
-
-  function getFlagUrl(country) {
-    const codes = {
-      "France": "fr",
-      "England": "gb-eng",
-      "Spain": "es",
-      "Germany": "de",
-      "Italy": "it",
-      "Netherlands": "nl",
-      "Pays-Bas": "nl",
-      "Ghana": "gh",
-      "Portugal": "pt",
-      "Brazil": "br",
-      "Argentina": "ar",
-      "Belgium": "be",
-      "Senegal": "sn",
-      "Ivory Coast": "ci",
-      "Côte d'Ivoire": "ci",
-      "Morocco": "ma",
-      "Cameroon": "cm",
-      "Nigeria": "ng",
-      "Uruguay": "uy",
-      "Croatia": "hr"
-    };
-
-    const code = codes[country];
-
-    return code
-      ? `https://flagcdn.com/w160/${code}.png`
-      : "";
-  }
-
-  // -------------------------
+  // =====================================================
   // AFFICHAGE DE LA GRILLE
-  // -------------------------
+  // =====================================================
 
   function renderBoard() {
     const board = $("#ms-board");
@@ -213,16 +333,21 @@
       header.className = "ms-col-head";
 
       if (nation) {
-        const flagUrl = getFlagUrl(
-          nation.country_name || nation.nationality
-        );
+        const country = nation.country_name || nation.nationality;
+        const flagUrl = getFlagUrl(country);
 
         if (flagUrl) {
           const flag = document.createElement("img");
+
           flag.className = "ms-country-flag";
           flag.src = flagUrl;
-          flag.alt = nation.country_name || nation.nationality || "";
-          flag.onerror = () => flag.remove();
+          flag.alt = country || "";
+          flag.loading = "lazy";
+
+          flag.onerror = () => {
+            flag.remove();
+          };
+
           header.append(flag);
         }
       }
@@ -244,10 +369,16 @@
 
         if (teamId) {
           const logo = document.createElement("img");
+
           logo.className = "ms-club-logo";
           logo.src = `https://media.api-sports.io/football/teams/${teamId}.png`;
           logo.alt = club.team_name || "";
-          logo.onerror = () => logo.remove();
+          logo.loading = "lazy";
+
+          logo.onerror = () => {
+            logo.remove();
+          };
+
           rowHeader.append(logo);
         }
       }
@@ -265,6 +396,7 @@
           : null;
 
         const cell = document.createElement("button");
+
         cell.type = "button";
         cell.className = "ms-cell" + (found ? " found" : "");
         cell.disabled = !!found || !!solution || state.status !== "playing";
@@ -272,10 +404,12 @@
         if (found) {
           if (found.photo) {
             const image = document.createElement("img");
+
             image.className = "ms-player-photo";
             image.src = found.photo;
             image.alt = "";
             image.onerror = () => image.remove();
+
             cell.append(image);
           }
 
@@ -294,20 +428,22 @@
 
           if (solution.photo) {
             const image = document.createElement("img");
+
             image.className = "ms-player-photo";
             image.src = solution.photo;
             image.alt = "";
             image.onerror = () => image.remove();
+
             cell.append(image);
           }
 
           const name = document.createElement("span");
           name.className = "ms-player-name";
-          name.textContent = solution.name || "Player";
+          name.textContent = solution.name || solution.player_name || "Player";
 
           const points = document.createElement("span");
           points.className = "ms-player-points";
-          points.textContent = `+${Number(solution.points)} pts`;
+          points.textContent = `+${Number(solution.points || 0)} pts`;
 
           cell.append(name, points);
 
@@ -343,9 +479,9 @@
     $("#ms-abandon").disabled = state.status !== "playing";
   }
 
-  // -------------------------
+  // =====================================================
   // MODALE DE RECHERCHE
-  // -------------------------
+  // =====================================================
 
   function openCell(row, col) {
     if (state.status !== "playing" || getCell(row, col)) return;
@@ -367,6 +503,7 @@
     $("#ms-suggestions").innerHTML = "";
 
     const message = $("#ms-search-message");
+
     message.className = "ms-search-message";
     message.textContent = text(
       "Type at least two letters.",
@@ -381,14 +518,17 @@
   function closeModal() {
     $("#ms-modal").hidden = true;
     state.selectedCell = null;
+    state.searchRequest++;
   }
 
-  // -------------------------
+  // =====================================================
   // RECHERCHE DE JOUEURS
-  // -------------------------
+  // =====================================================
 
   async function searchPlayers(query) {
-    if (!state.selectedCell || query.trim().length < 2) {
+    const cleanQuery = query.trim();
+
+    if (!state.selectedCell || cleanQuery.length < 2) {
       $("#ms-suggestions").innerHTML = "";
 
       $("#ms-search-message").textContent = text(
@@ -399,7 +539,10 @@
       return;
     }
 
+    const requestId = ++state.searchRequest;
+
     const message = $("#ms-search-message");
+
     message.className = "ms-search-message";
     message.textContent = text("Searching...", "Recherche...");
 
@@ -412,9 +555,11 @@
         p_session_id: state.sessionId,
         p_row_index: row,
         p_col_index: col,
-        p_search: query.trim()
+        p_search: cleanQuery
       }
     );
+
+    if (requestId !== state.searchRequest) return;
 
     if (error) {
       console.error("Erreur recherche Magic Square :", error);
@@ -458,25 +603,30 @@
 
     players.forEach(player => {
       const button = document.createElement("button");
+
       button.type = "button";
       button.className = "ms-suggestion";
 
       if (player.photo) {
         const image = document.createElement("img");
+
         image.src = player.photo;
         image.alt = "";
         image.onerror = () => image.remove();
+
         button.append(image);
       }
 
       const info = document.createElement("span");
 
       const name = document.createElement("strong");
+
       name.textContent =
         player.name ||
         [player.firstname, player.lastname].filter(Boolean).join(" ");
 
       const subtitle = document.createElement("small");
+
       subtitle.textContent = text(
         "Choose this player",
         "Choisir ce joueur"
@@ -493,9 +643,9 @@
     });
   }
 
-  // -------------------------
+  // =====================================================
   // VALIDATION D'UNE RÉPONSE
-  // -------------------------
+  // =====================================================
 
   async function submitAnswer(player) {
     if (!state.selectedCell) return;
@@ -582,9 +732,9 @@
     }
   }
 
-  // -------------------------
+  // =====================================================
   // RÉCUPÉRATION DE LA PARTIE
-  // -------------------------
+  // =====================================================
 
   async function loadState() {
     const { data, error } = await supabaseClient.rpc(
@@ -612,80 +762,75 @@
     }
   }
 
-  // -------------------------
+  // =====================================================
   // STATISTIQUES
-  // -------------------------
+  // =====================================================
 
-  
-async function loadStats() {
+  async function loadStats() {
     const statsContainer = $("#ms-stats");
 
-    if (!state.puzzle?.puzzle_id) {
-        console.warn("Puzzle ID introuvable pour les statistiques.");
-        return;
-    }
+    // Évite de demander les statistiques avant le chargement du puzzle.
+    if (!state.puzzle?.puzzle_id) return;
 
     try {
-        const { data, error } = await supabaseClient.rpc(
-            "get_magic_square_stats",
-            {
-                p_puzzle_id: state.puzzle.puzzle_id
-            }
-        );
+      const { data, error } = await supabaseClient.rpc(
+        "get_magic_square_stats",
+        {
+          p_puzzle_id: state.puzzle.puzzle_id
+        }
+      );
 
-        if (error) throw error;
+      if (error) throw error;
 
-        const stats = asObject(data);
+      const stats = asObject(data);
 
-        const average = stats.average_score;
-        const best = stats.best_score;
+      const average = stats.average_score;
+      const best = stats.best_score;
 
-        const played =
-            Number(stats.games_finished ?? 0) +
-            Number(stats.games_abandoned ?? 0);
+      const played =
+        Number(stats.games_finished ?? 0) +
+        Number(stats.games_abandoned ?? 0);
 
-        statsContainer.innerHTML = `
-            <h2>${text("Today's results", "Résultats du jour")}</h2>
+      statsContainer.innerHTML = `
+        <h2>${text("Today's results", "Résultats du jour")}</h2>
 
-            <div class="ms-stats-grid">
+        <div class="ms-stats-grid">
+          <div class="ms-stat-card">
+            <span>${text("Average score", "Score moyen")}</span>
+            <strong>${average != null ? Number(average).toFixed(1) : "—"}</strong>
+            <small>${text("points", "points")}</small>
+          </div>
 
-                <div class="ms-stat-card">
-                    <span>${text("Average score", "Score moyen")}</span>
-                    <strong>${average != null ? Number(average).toFixed(1) : "—"}</strong>
-                    <small>${text("points", "points")}</small>
-                </div>
+          <div class="ms-stat-card">
+            <span>${text("Best score", "Meilleur score")}</span>
+            <strong>${best != null ? best : "—"}</strong>
+            <small>${text("points", "points")}</small>
+          </div>
+        </div>
 
-                <div class="ms-stat-card">
-                    <span>${text("Best score", "Meilleur score")}</span>
-                    <strong>${best != null ? best : "—"}</strong>
-                    <small>${text("points", "points")}</small>
-                </div>
-
-            </div>
-
-            <p class="ms-stats-completed">
-                ${played} ${text(
-                    "games played today",
-                    "parties jouées aujourd'hui"
-                )}
-            </p>
-        `;
+        <p class="ms-stats-completed">
+          ${played} ${text(
+            "games played today",
+            "parties jouées aujourd'hui"
+          )}
+        </p>
+      `;
 
     } catch (error) {
-        console.error("Erreur chargement statistiques :", error);
-        statsContainer.innerHTML = `
-            <p>${text(
-                "Unable to load today's results.",
-                "Impossible de charger les résultats du jour."
-            )}</p>
-        `;
+      console.error("Erreur chargement statistiques :", error);
+
+      statsContainer.innerHTML = `
+        <p>${text(
+          "Unable to load today's results.",
+          "Impossible de charger les résultats du jour."
+        )}</p>
+      `;
     }
-}
+  }
 
-
-  // -------------------------
+  // =====================================================
   // FIN DE PARTIE
-  // -------------------------
+  // =====================================================
 
   async function finishGame(abandoned) {
     if (abandoned) {
@@ -699,6 +844,7 @@ async function loadStats() {
 
       if (error) {
         console.error("Erreur abandon :", error);
+
         setStatus(
           text(
             "Unable to abandon the game.",
@@ -706,10 +852,12 @@ async function loadStats() {
           ),
           "error"
         );
+
         throw error;
       }
 
       state.status = "abandoned";
+
     } else {
       state.status = "finished";
     }
@@ -722,31 +870,29 @@ async function loadStats() {
   async function showResult() {
     $("#ms-result").hidden = false;
 
-    // Récupération des solutions des cases non trouvées
     state.solutionCells = [];
 
+    // Récupération des solutions des cases non trouvées.
     try {
-      const { data: solutionsData, error: solutionsError } =
-        await supabaseClient.rpc(
-          "get_magic_square_solutions",
-          {
-            p_game_id: state.gameId,
-            p_session_id: state.sessionId
-          }
-        );
+      const { data, error } = await supabaseClient.rpc(
+        "get_magic_square_solutions",
+        {
+          p_game_id: state.gameId,
+          p_session_id: state.sessionId
+        }
+      );
 
-      if (solutionsError) {
-        console.error(
-          "Erreur récupération des solutions :",
-          solutionsError
-        );
+      if (error) {
+        console.error("Erreur récupération des solutions :", error);
+
       } else {
-        const solutionsResult = asObject(solutionsData);
+        const result = asObject(data);
 
-        if (solutionsResult.success) {
-          state.solutionCells = solutionsResult.solutions || [];
+        if (result.success) {
+          state.solutionCells = result.solutions || [];
         }
       }
+
     } catch (error) {
       console.error("Erreur récupération des solutions :", error);
     }
@@ -791,6 +937,7 @@ async function loadStats() {
           `;
         }
       }
+
     } catch (error) {
       console.warn("Percentile indisponible :", error);
     }
@@ -811,13 +958,12 @@ async function loadStats() {
       </p>
     `;
 
-    // Afficher les cases révélées
     renderBoard();
   }
 
-  // -------------------------
+  // =====================================================
   // MODALE D'ABANDON
-  // -------------------------
+  // =====================================================
 
   function openAbandonModal() {
     $("#ms-confirm-modal").hidden = false;
@@ -827,9 +973,9 @@ async function loadStats() {
     $("#ms-confirm-modal").hidden = true;
   }
 
-  // -------------------------
-  // INITIALISATION
-  // -------------------------
+  // =====================================================
+  // INITIALISATION DE LA PARTIE
+  // =====================================================
 
   async function startGame() {
     if (typeof supabaseClient === "undefined") {
@@ -850,7 +996,9 @@ async function loadStats() {
 
     const rawPuzzle = asObject(puzzleData);
 
-    if (!rawPuzzle || (!rawPuzzle.puzzle_id && !rawPuzzle.id)) {
+    if (!rawPuzzle.puzzle_id && !rawPuzzle.id) {
+      console.error("Réponse du puzzle :", puzzleData);
+
       setStatus(
         text(
           "Today's puzzle is not available yet. Please come back later.",
@@ -858,12 +1006,25 @@ async function loadStats() {
         ),
         "error"
       );
+
       return;
     }
 
     state.puzzle = normalizePuzzle(rawPuzzle);
+
+    if (
+      state.puzzle.clubs.length !== 3 ||
+      state.puzzle.nationalities.length !== 3
+    ) {
+      throw new Error(
+        "The puzzle must contain exactly 3 clubs and 3 nationalities."
+      );
+    }
+
     renderBoard();
 
+    // Une session par joueur et par journée.
+    // Elle permet de retrouver la partie après actualisation.
     const sessionKey = `kickdle-magic-square-session-${date}`;
 
     state.sessionId = localStorage.getItem(sessionKey);
@@ -892,16 +1053,16 @@ async function loadStats() {
       );
     }
 
-    // Restaurer la partie sauvegardée
+    // Restaurer la partie existante depuis Supabase.
     await loadState();
 
-    // Charger les statistiques
+    // Les statistiques sont chargées après la récupération du puzzle.
     await loadStats();
   }
 
-  // -------------------------
+  // =====================================================
   // ÉVÉNEMENTS
-  // -------------------------
+  // =====================================================
 
   function wireEvents() {
     $("#language-switch").addEventListener("click", async () => {
@@ -940,7 +1101,6 @@ async function loadStats() {
       }, 250);
     });
 
-    // Abandon
     $("#ms-abandon").addEventListener("click", () => {
       openAbandonModal();
     });
@@ -957,8 +1117,10 @@ async function loadStats() {
       try {
         await finishGame(true);
         closeAbandonModal();
+
       } catch (error) {
         console.error(error);
+
       } finally {
         button.disabled = false;
       }
@@ -973,9 +1135,9 @@ async function loadStats() {
     });
   }
 
-  // -------------------------
+  // =====================================================
   // CHARGEMENT DE LA PAGE
-  // -------------------------
+  // =====================================================
 
   document.addEventListener("DOMContentLoaded", async () => {
     $("#year").textContent = new Date().getFullYear();
@@ -985,6 +1147,7 @@ async function loadStats() {
     try {
       await updateLanguage();
       await startGame();
+
     } catch (error) {
       console.error("Magic Square initialization error:", error);
 

@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="KICKDLE Missing XI - Guess the club from its starting eleven.">
+    <title>Missing XI - KICKDLE</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="missing-xi.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="missing-xi.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="index.html"><span>KICK</span><b>DLE</b></a>
+            <nav>
+                <a href="index.html" data-en="Home" data-fr="Accueil">Home</a>
+                <a href="index.html#archive" data-en="Archive" data-fr="Archives">Archive</a>
+            </nav>
+            <button id="language-switch" type="button">EN</button>
+        </header>
+
+        <main class="missing-page">
+            <section class="missing-heading">
+                <p class="eyebrow" data-en="DAILY GAME" data-fr="JEU QUOTIDIEN">DAILY GAME</p>
+<h1>Missing <em>XI</em></h1>
+                <p data-en="Can you identify the club from its starting eleven?" data-fr="Saurez-vous retrouver le club grâce à son onze de départ ?">Can you identify the club from its starting eleven?</p>
+                <div class="season-pill">
+                    <span data-en="SEASON" data-fr="SAISON">SEASON</span>
+                    <strong id="season-value">—</strong>
+                </div>
+            </section>
+
+
+            <section class="formation-panel" aria-label="4-3-3 formation">
+    <div class="formation-topline">
+        <span>4-3-3</span>
+        <span data-en="ALL LINEUPS USE A 4-3-3" data-fr="TOUTES LES COMPOSITIONS SONT 4-3-3">
+            ALL LINEUPS ARE IN A 4-3-3
+        </span>
+    </div>
+
+    <div id="formation" class="formation">
+        <div class="pitch-markings" aria-hidden="true">
+            <div class="pitch-center-circle"></div>
+            <div class="pitch-center-spot"></div>
+            <div class="pitch-penalty-area pitch-penalty-top"></div>
+            <div class="pitch-penalty-area pitch-penalty-bottom"></div>
+            <div class="pitch-goal-area pitch-goal-top"></div>
+            <div class="pitch-goal-area pitch-goal-bottom"></div>
+            <div class="pitch-penalty-spot pitch-spot-top"></div>
+            <div class="pitch-penalty-spot pitch-spot-bottom"></div>
+        </div>
+
+        <p class="formation-loading" id="loading-message">
+            Loading today's lineup...
+        </p>
+    </div>
+</section>
+
+            <section class="guess-section">
+                <label for="club-search" data-en="Which club is it?" data-fr="De quel club s'agit-il ?">Which club is it?</label>
+                <div class="club-search-wrap">
+                    <input
+                        id="club-search"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Search for a club..."
+                        data-en-placeholder="Search for a club..."
+                        data-fr-placeholder="Rechercher un club..."
+                        aria-autocomplete="list"
+                        aria-controls="club-suggestions"
+                    >
+                    <div id="club-suggestions" class="club-suggestions" role="listbox" hidden></div>
+                </div>
+
+                <p id="search-message" class="search-message" aria-live="polite"></p>
+
+                <div class="guess-actions">
+                    <button id="guess-button" class="primary-action" type="button" data-en="Guess" data-fr="Valider">Guess</button>
+                    <button id="hint-button" class="secondary-action" type="button" data-en="Hint" data-fr="Indice">Hint</button>
+                </div>
+
+                <p id="game-message" class="game-message" aria-live="polite"></p>
+                <div id="hint-box" class="hint-box" hidden></div>
+            </section>
+        </main>
+
+        <footer>
+            <span>© <b id="year"></b> KICKDLE</span>
+            <span data-en="Play every day. No account needed." data-fr="Jouez chaque jour. Sans compte.">Play every day. No account needed.</span>
+        </footer>
+    </div>
+</body>
+</html>

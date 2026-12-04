@@ -93,3 +93,25 @@ footer{display:flex;justify-content:space-between;align-items:center;min-height:
     line-height: normal;
     transform: translateY(-7px);
 }
+.game-card .icon {
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px;
+    min-height: 80px;
+    flex: 0 0 80px;
+    display: block;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 0;
+    font-size: 0;
+}
+
+.game-card .icon img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+}

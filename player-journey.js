@@ -254,15 +254,11 @@ async function loadDailyStats() {
             label.className = "pj-stat-label";
 
             if (item.category === "Non trouvé") {
-                label.textContent = t("notFound");
-
-            } else if (item.category.endsWith("+")) {
-                label.textContent = item.category;
-
-            } else {
-                label.textContent =
-                    `${item.category} ${Number(item.category) === 1 ? t("club") : t("clubs")}`;
-            }
+    label.textContent = t("notFound");
+} else {
+    label.textContent =
+        `${item.category} ${Number(item.category) === 1 ? t("club") : t("clubs")}`;
+}
 
             const track = document.createElement("div");
             track.className = "pj-stat-track";
