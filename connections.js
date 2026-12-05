@@ -22,6 +22,14 @@ let foundGroups = [];
 let mistakes = 0;
 let gameOver = false;
 
+// Mode archive
+const urlParams = new URLSearchParams(window.location.search);
+const archiveDate = urlParams.get("date");
+const isArchiveMode = /^\d{4}-\d{2}-\d{2}$/.test(archiveDate || "");
+// Masquer les statistiques pendant une partie en archive
+if (isArchiveMode) {
+    document.getElementById("statistics-section")?.style.setProperty("display", "none");
+}
 
 // Identifiant anonyme conservé dans le navigateur
 function getAnonymousPlayerId() {
@@ -43,34 +51,60 @@ function shuffleArray(array) {
 
 
 // Charger la grille du jour
-let cachedDailyPuzzle = null;
+
 // Charger la grille et restaurer la progression
+let cachedDailyPuzzle = null;
+
 async function loadPuzzle() {
     try {
         messageElement.textContent = "";
-        grid.innerHTML = "<p>Loading today's puzzle...</p>";
+        grid.innerHTML = "<p>Loading puzzle...</p>";
 
-        // 1. Récupérer le puzzle du jour
-        // 1. Récupérer le puzzle du jour depuis le cache ou Supabase
-let puzzle = cachedDailyPuzzle;
+        let puzzle = null;
 
-if (!puzzle) {
-    const { data, error } = await supabaseClient.rpc(
-        "get_connections_daily_puzzle"
-    );
+        // 1. Récupérer le puzzle
+        if (isArchiveMode) {
 
-    if (error) throw error;
+            const { data, error } = await supabaseClient.rpc(
+                "get_connections_archived_puzzle",
+                {
+                    p_puzzle_date: archiveDate
+                }
+            );
 
-    if (!data || data.length === 0) {
-        grid.innerHTML = "<p>No puzzle available today.</p>";
-        return;
-    }
+            if (error) throw error;
 
-    puzzle = data[0];
-    cachedDailyPuzzle = puzzle;
-}
+            if (!data || !data.success) {
+                grid.innerHTML = currentLanguage === "fr"
+                    ? "<p>Archive introuvable pour cette date.</p>"
+                    : "<p>Archive not found for this date.</p>";
+                return;
+            }
 
-puzzleDate = puzzle.puzzle_date;
+            puzzle = data;
+
+        } else {
+
+            puzzle = cachedDailyPuzzle;
+
+            if (!puzzle) {
+                const { data, error } = await supabaseClient.rpc(
+                    "get_connections_daily_puzzle"
+                );
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    grid.innerHTML = "<p>No puzzle available today.</p>";
+                    return;
+                }
+
+                puzzle = data[0];
+                cachedDailyPuzzle = puzzle;
+            }
+        }
+
+        puzzleDate = puzzle.puzzle_date;
 
         // 2. Récupérer la progression du joueur
         const { data: progress, error: progressError } =
@@ -89,7 +123,7 @@ puzzleDate = puzzle.puzzle_date;
         foundGroups = progress.found_groups || [];
 
         const solvedGroups = progress.groups || [];
-allGroups = progress.all_groups || [];
+        allGroups = progress.all_groups || [];
 
         // 4. Réafficher les groupes déjà trouvés
         solvedGroupsElement.innerHTML = "";
@@ -111,32 +145,37 @@ allGroups = progress.all_groups || [];
 
         // 6. Vérifier si la partie est terminée
         gameOver = mistakes >= 3 || foundGroups.length === 4;
+
         if (gameOver) {
             revealMissingGroups();
-}
+        }
+
         if (foundGroups.length === 4) {
-    messageElement.textContent = currentLanguage === "fr"
-        ? "🏆 Félicitations ! Tu as trouvé les quatre groupes !"
-        : "🏆 Congratulations! You found all four groups!";
+            messageElement.textContent = currentLanguage === "fr"
+                ? "🏆 Félicitations ! Tu as trouvé les quatre groupes !"
+                : "🏆 Congratulations! You found all four groups!";
 
-    messageElement.className = "game-message victory-banner";
+            messageElement.className = "game-message victory-banner";
 
-} else if (mistakes >= 3) {
-    messageElement.textContent = currentLanguage === "fr"
-        ? "😕 Partie terminée ! Tu n'as plus d'essais."
-        : "😕 Game over! No more attempts.";
+        } else if (mistakes >= 3) {
+            messageElement.textContent = currentLanguage === "fr"
+                ? "😕 Partie terminée ! Tu n'as plus d'essais."
+                : "😕 Game over! No more attempts.";
 
-    messageElement.className = "game-message defeat-banner";
-}
+            messageElement.className = "game-message defeat-banner";
+        }
 
         // 7. Afficher la partie restaurée
         renderPlayers();
 
     } catch (error) {
         console.error("Error loading puzzle:", error);
-        grid.innerHTML = "<p>Unable to load today's puzzle.</p>";
+        grid.innerHTML = currentLanguage === "fr"
+            ? "<p>Impossible de charger le puzzle.</p>"
+            : "<p>Unable to load the puzzle.</p>";
     }
 }
+
 
 
 
@@ -323,7 +362,9 @@ combinationResult = "correct";
 
                 allGroups = data.all_groups || [];
                 revealMissingGroups();
-                await loadResultsDistribution();
+                if (!isArchiveMode) {
+    await loadResultsDistribution();
+}
             }
 
         } else {
@@ -351,7 +392,9 @@ combinationResult = "wrong";
     // Afficher les groupes trouvés et non trouvés
     revealMissingGroups();
 
+    if (!isArchiveMode) {
     await loadResultsDistribution();
+}
 }
         }
 
@@ -629,5 +672,7 @@ function renderResultsDistribution() {
 }
 
 
-loadResultsDistribution();
+if (!isArchiveMode) {
+    loadResultsDistribution();
+}
 

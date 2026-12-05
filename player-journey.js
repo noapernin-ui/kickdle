@@ -4,6 +4,24 @@ const confirmGiveUpButton = document.getElementById("confirm-give-up");
 
 let dailyStorageKey = null;
 
+// Mode archive
+const urlParams = new URLSearchParams(window.location.search);
+const archiveDate = urlParams.get("date");
+const isArchiveMode = /^\d{4}-\d{2}-\d{2}$/.test(archiveDate || "");
+const returnButton = document.getElementById("return-button");
+
+if (returnButton && isArchiveMode) {
+    returnButton.onclick = () => {
+        window.location.href = "archive.html";
+    };
+}
+if (isArchiveMode) {
+    document.getElementById("stats-section")?.style.setProperty("display", "none");
+}
+function getGameDate() {
+    return isArchiveMode ? archiveDate : getParisDate();
+}
+
 const suggestionsList = document.getElementById("suggestions-list");
 
 let selectedPlayer = null;
@@ -223,6 +241,9 @@ if (languageSwitch) {
 // ==========================================
 
 async function loadDailyStats() {
+    if (isArchiveMode) return;
+
+    // Le reste de ton code ne change pas
     const statsChart = document.getElementById("stats-chart");
 
     try {
@@ -290,24 +311,41 @@ value.textContent =
 // CHARGER LE JOUEUR MYSTÈRE
 // ==========================================
 
+
 async function loadDailyPlayer() {
     try {
-        const { data, error } = await supabaseClient.rpc(
-            "get_player_journey_daily_puzzle"
-        );
+        let data = null;
 
-        if (error) throw error;
+        if (isArchiveMode) {
+            const { data: archiveData, error } = await supabaseClient.rpc(
+                "get_player_journey_archived_puzzle",
+                { p_puzzle_date: archiveDate }
+            );
+
+            if (error) throw error;
+
+            if (!archiveData || !archiveData.success) {
+                throw new Error("Archive introuvable.");
+            }
+
+            data = archiveData;
+        } else {
+            const { data: dailyData, error } = await supabaseClient.rpc(
+                "get_player_journey_daily_puzzle"
+            );
+
+            if (error) throw error;
+
+            data = dailyData;
+        }
 
         if (!data || !data.first_club) {
-            throw new Error("Aucun joueur disponible aujourd'hui.");
+            throw new Error("Aucun joueur disponible.");
         }
 
         totalPassages = Number(data.total_passages);
 
-        dailyStorageKey = `kickdle_player_journey_${getParisDate()}`;
-
-        passagesCount.textContent =
-            `${totalPassages} ${t(totalPassages === 1 ? "passage" : "passages")}`;
+        dailyStorageKey = `kickdle_player_journey_${getGameDate()}`;
 
         if (restoreGame()) {
             return;
@@ -338,6 +376,7 @@ async function loadDailyPlayer() {
         giveUpButton.disabled = true;
     }
 }
+
 
 
 // ==========================================
@@ -417,6 +456,7 @@ function updateProgress() {
 // RÉVÉLER LE PROCHAIN CLUB
 // ==========================================
 
+
 async function revealNextClub() {
     if (gameFinished || isLoading || revealedCount >= totalPassages) {
         return;
@@ -429,16 +469,30 @@ async function revealNextClub() {
     try {
         const nextIndex = revealedCount + 1;
 
-        const { data, error } = await supabaseClient.rpc(
-            "reveal_player_journey_club",
-            {
-                p_reveal_index: nextIndex
-            }
-        );
+        let result;
+
+        if (isArchiveMode) {
+            result = await supabaseClient.rpc(
+                "reveal_player_journey_archived_club",
+                {
+                    p_reveal_index: nextIndex,
+                    p_puzzle_date: archiveDate
+                }
+            );
+        } else {
+            result = await supabaseClient.rpc(
+                "reveal_player_journey_club",
+                {
+                    p_reveal_index: nextIndex
+                }
+            );
+        }
+
+        const { data, error } = result;
 
         if (error) throw error;
 
-        if (!data || !data.TeamName) {
+        if (!data || data.success === false || !data.TeamName) {
             throw new Error("Impossible de récupérer ce club.");
         }
 
@@ -452,7 +506,6 @@ async function revealNextClub() {
         if (revealedCount >= totalPassages) {
             revealButton.textContent = t("allRevealed");
             revealButton.disabled = true;
-
         } else {
             revealButton.textContent = t("reveal");
             revealButton.disabled = false;
@@ -472,9 +525,11 @@ async function revealNextClub() {
 }
 
 
+
 // ==========================================
 // VÉRIFIER LA RÉPONSE
 // ==========================================
+
 
 async function checkGuess(event) {
     event.preventDefault();
@@ -495,14 +550,32 @@ async function checkGuess(event) {
     gameMessage.textContent = t("checking");
 
     try {
-        const { data, error } = await supabaseClient.rpc(
-            "check_player_journey_guess",
-            {
-                p_guess: guess
-            }
-        );
+        let result;
+
+        if (isArchiveMode) {
+            result = await supabaseClient.rpc(
+                "check_player_journey_archived_guess",
+                {
+                    p_guess: guess,
+                    p_puzzle_date: archiveDate
+                }
+            );
+        } else {
+            result = await supabaseClient.rpc(
+                "check_player_journey_guess",
+                {
+                    p_guess: guess
+                }
+            );
+        }
+
+        const { data, error } = result;
 
         if (error) throw error;
+
+        if (!data || data.success === false) {
+            throw new Error("Impossible de vérifier la réponse.");
+        }
 
         if (data.correct) {
             finishGame(true, data.player_name);
@@ -540,6 +613,7 @@ async function checkGuess(event) {
 }
 
 
+
 // ==========================================
 // ABANDONNER
 // ==========================================
@@ -549,6 +623,7 @@ function giveUp() {
 
     giveUpModal.classList.remove("hidden");
 }
+
 
 
 async function confirmGiveUp() {
@@ -561,13 +636,26 @@ async function confirmGiveUp() {
     gameMessage.textContent = t("retrieving");
 
     try {
-        const { data, error } = await supabaseClient.rpc(
-            "reveal_player_journey_answer"
-        );
+        let result;
+
+        if (isArchiveMode) {
+            result = await supabaseClient.rpc(
+                "reveal_player_journey_archived_answer",
+                {
+                    p_puzzle_date: archiveDate
+                }
+            );
+        } else {
+            result = await supabaseClient.rpc(
+                "reveal_player_journey_answer"
+            );
+        }
+
+        const { data, error } = result;
 
         if (error) throw error;
 
-        if (!data || !data.player_name) {
+        if (!data || data.success === false || !data.player_name) {
             throw new Error(t("answerUnavailable"));
         }
 
@@ -585,31 +673,14 @@ async function confirmGiveUp() {
 }
 
 
-// ==========================================
-// IDENTIFIANT ANONYME DU NAVIGATEUR
-// ==========================================
-
-function getAnonymousId() {
-    let anonymousId = localStorage.getItem("kickdle_anonymous_id");
-
-    if (!anonymousId) {
-        anonymousId = crypto.randomUUID();
-
-        localStorage.setItem(
-            "kickdle_anonymous_id",
-            anonymousId
-        );
-    }
-
-    return anonymousId;
-}
-
 
 // ==========================================
 // ENREGISTRER LE RÉSULTAT
 // ==========================================
 
 async function recordAttempt(won) {
+    if (isArchiveMode) return;
+
     try {
         const { data, error } = await supabaseClient.rpc(
             "record_player_journey_attempt",

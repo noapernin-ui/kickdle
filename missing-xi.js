@@ -54,10 +54,27 @@
   // SAUVEGARDE DE LA PARTIE
   // ==============================
 
-  function getDailyStorageKey() {
-    const today = new Date().toISOString().slice(0, 10);
-    return `kickdle_missing_xi_${today}`;
-  }
+  // Mode archive
+const urlParams = new URLSearchParams(window.location.search);
+const archiveDate = urlParams.get("date");
+const isArchiveMode = /^\d{4}-\d{2}-\d{2}$/.test(archiveDate || "");
+if (isArchiveMode) {
+    const modeLabel = $("#game-mode-label");
+
+    if (modeLabel) {
+        modeLabel.dataset.en = "ARCHIVE";
+        modeLabel.dataset.fr = "ARCHIVES";
+    }
+}
+function getGameDate() {
+    if (isArchiveMode) return archiveDate;
+
+    return new Date().toISOString().slice(0, 10);
+}
+
+function getDailyStorageKey() {
+    return `kickdle_missing_xi_${getGameDate()}`;
+}
 
   function saveProgress() {
     const progress = {
@@ -254,41 +271,58 @@ function renderFormation() {
     const loading = $("#loading-message");
 
     try {
-      const { data, error } = await supabaseClient.rpc(
-        "get_daily_club_lineup"
-      );
+        let puzzle;
 
-      if (error) throw error;
+        if (isArchiveMode) {
+            // Chargement d'une ancienne composition
+            const { data, error } = await supabaseClient.rpc(
+                "get_archived_club_lineup",
+                { p_puzzle_date: archiveDate }
+            );
 
-      const puzzle = Array.isArray(data) ? data[0] : data;
+            if (error) throw error;
 
-      if (!puzzle || !Array.isArray(puzzle.lineup)) {
-        throw new Error("Invalid lineup response");
-      }
+            if (!data || !data.success) {
+                throw new Error("Archive introuvable.");
+            }
 
-      state.lineup = normalizeLineup(puzzle.lineup);
-      state.season = puzzle.season;
+            puzzle = data;
 
-      $("#season-value").textContent = puzzle.season ?? "—";
+        } else {
+            // Chargement du puzzle quotidien
+            const { data, error } = await supabaseClient.rpc(
+                "get_daily_club_lineup"
+            );
 
-      if (state.lineup.length !== 11) {
-        throw new Error("The lineup does not contain 11 valid slots");
-      }
+            if (error) throw error;
 
-      renderFormation();
-      loading?.remove();
+            puzzle = Array.isArray(data) ? data[0] : data;
+        }
+
+        if (!puzzle || !Array.isArray(puzzle.lineup)) {
+            throw new Error("Composition invalide.");
+        }
+
+        state.lineup = normalizeLineup(puzzle.lineup);
+        state.season = puzzle.season;
+
+        $("#season-value").textContent = puzzle.season ?? "—";
+
+        if (state.lineup.length !== 11) {
+            throw new Error("La composition ne contient pas 11 joueurs.");
+        }
+
+        renderFormation();
+        loading?.remove();
 
     } catch (error) {
-      console.error("Missing XI: unable to load lineup", error);
+        console.error("Erreur de chargement :", error);
 
-      if (loading) {
-        loading.textContent = t(
-          "Unable to load today's lineup. Please refresh the page.",
-          "Impossible de charger le onze du jour. Veuillez actualiser la page."
-        );
-      }
+        if (loading) {
+            loading.textContent = "Impossible de charger cette composition.";
+        }
     }
-  }
+}
 
   function renderSuggestions(clubs) {
     const wrapper = $("#club-suggestions");
@@ -438,10 +472,23 @@ async function searchClubs(query) {
     );
 
     try {
-      const { data, error } = await supabaseClient.rpc(
+      let data;
+let error;
+
+if (isArchiveMode) {
+    ({ data, error } = await supabaseClient.rpc(
+        "check_archived_club_lineup_answer",
+        {
+            p_answer: answer,
+            p_puzzle_date: archiveDate
+        }
+    ));
+} else {
+    ({ data, error } = await supabaseClient.rpc(
         "check_daily_club_lineup_answer",
         { p_answer: answer }
-      );
+    ));
+}
 
       if (error) throw error;
 
@@ -515,9 +562,19 @@ async function searchClubs(query) {
     button.disabled = true;
 
     try {
-      const { data, error } = await supabaseClient.rpc(
+      let data;
+let error;
+
+if (isArchiveMode) {
+    ({ data, error } = await supabaseClient.rpc(
+        "get_archived_club_lineup_hint",
+        { p_puzzle_date: archiveDate }
+    ));
+} else {
+    ({ data, error } = await supabaseClient.rpc(
         "get_daily_club_lineup_hint"
-      );
+    ));
+}
 
       if (error) throw error;
 

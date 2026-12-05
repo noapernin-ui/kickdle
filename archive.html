@@ -1,0 +1,63 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="KICKDLE — Previous daily football challenges.">
+<title>KICKDLE — Archive</title>
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="archive.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js" defer></script>
+<script src="archive.js" defer></script>
+</head>
+
+<body>
+<div class="page-shell">
+
+<header class="site-header">
+<a class="brand" href="index.html"><span>KICK</span><b>DLE</b></a>
+
+<nav>
+<a data-en="Home" data-fr="Accueil" href="index.html">Home</a>
+<a class="active" data-en="Archive" data-fr="Archives" href="archive.html">Archive</a>
+</nav>
+
+<button id="language-switch" type="button">EN</button>
+</header>
+
+<main>
+<section class="archive-hero">
+<p class="eyebrow" data-en="KICKDLE HISTORY" data-fr="HISTORIQUE KICKDLE">KICKDLE HISTORY</p>
+<h1 data-fr="Archives" data-en="Archives">Archives</h1>
+<p data-en="Missed a day? Catch up on all the challenges you haven't played yet."
+   data-fr="Vous avez manqué un jour ? Retrouvez tous les défis que vous n'avez pas encore joués.">
+Missed a day? Catch up on all the challenges you haven't played yet.
+</p>
+</section>
+
+<section class="archive-list" id="archive-list">
+    <!-- Les journées seront ajoutées ici par archive.js -->
+</section>
+
+<div id="archive-pagination"></div>
+
+</main>
+
+<footer>
+<span>© <b id="year"></b> KICKDLE</span>
+<span data-en="Play every day. No account needed."
+      data-fr="Jouez chaque jour. Sans compte.">
+Play every day. No account needed.
+</span>
+<span>EN · FR</span>
+</footer>
+
+</div>
+</body>
+</html>

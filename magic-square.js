@@ -180,7 +180,32 @@
       day: "2-digit"
     }).format(new Date());
   }
+function getGameDate() {
+  const params = new URLSearchParams(window.location.search);
+  const requestedDate = params.get("date");
 
+  if (!requestedDate) {
+    return parisDate();
+  }
+
+  // Vérification stricte du format YYYY-MM-DD
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) {
+    throw new Error("Date d'archive invalide.");
+  }
+
+  const parsed = new Date(`${requestedDate}T12:00:00`);
+
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    parsed.toISOString().slice(0, 10) !== requestedDate
+  ) {
+    throw new Error("Date d'archive invalide.");
+  }
+
+  return requestedDate;
+}
+
+const isArchiveMode = new URLSearchParams(window.location.search).has("date");
   function uuid() {
     if (crypto.randomUUID) {
       return crypto.randomUUID();
@@ -768,7 +793,13 @@
 
   async function loadStats() {
     const statsContainer = $("#ms-stats");
+if (isArchiveMode) {
+    statsContainer.innerHTML = "";
+    statsContainer.hidden = true;
+    return;
+}
 
+statsContainer.hidden = false;
     // Évite de demander les statistiques avant le chargement du puzzle.
     if (!state.puzzle?.puzzle_id) return;
 
@@ -863,8 +894,11 @@
     }
 
     await showResult();
-    renderBoard();
+renderBoard();
+
+if (!isArchiveMode) {
     await loadStats();
+}
   }
 
   async function showResult() {
@@ -904,43 +938,45 @@
 
     let percentileHTML = "";
 
-    try {
-      const { data, error } = await supabaseClient.rpc(
-        "get_magic_square_percentile",
-        {
-          p_game_id: state.gameId,
-          p_session_id: state.sessionId
-        }
-      );
-
-      if (!error) {
-        const result = asObject(data);
-
-        const percentile =
-          result.top_percent ??
-          result.percentile ??
-          result.top_percentage;
-
-        if (percentile != null) {
-          const value = Number(percentile).toFixed(1);
-
-          percentileHTML = `
-            <div class="ms-percentile">
-              <strong>${text("Top", "Top")} ${value}%</strong>
-              <p>
-                ${text(
-                  "You performed better than most players!",
-                  "Tu as fait mieux que la plupart des joueurs !"
-                )}
-              </p>
-            </div>
-          `;
-        }
+if (!isArchiveMode) {
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      "get_magic_square_percentile",
+      {
+        p_game_id: state.gameId,
+        p_session_id: state.sessionId
       }
+    );
 
-    } catch (error) {
-      console.warn("Percentile indisponible :", error);
+    if (!error) {
+      const result = asObject(data);
+
+      const percentile =
+        result.top_percent ??
+        result.percentile ??
+        result.top_percentage;
+
+      if (percentile != null) {
+        const value = Number(percentile).toFixed(1);
+
+        percentileHTML = `
+          <div class="ms-percentile">
+            <strong>${text("Top", "Top")} ${value}%</strong>
+            <p>
+              ${text(
+                "You performed better than most players!",
+                "Tu as fait mieux que la plupart des joueurs !"
+              )}
+            </p>
+          </div>
+        `;
+      }
     }
+
+  } catch (error) {
+    console.warn("Percentile indisponible :", error);
+  }
+}
 
     $("#ms-result-text").innerHTML = `
       <div class="ms-final-score">
@@ -982,35 +1018,45 @@
       throw new Error("Supabase client not found. Check supabase.js.");
     }
 
-    const date = parisDate();
+    const date = getGameDate();
 
-    const { data: puzzleData, error: puzzleError } =
-      await supabaseClient.rpc(
-        "get_magic_square_daily_puzzle",
-        {
-          p_puzzle_date: date
-        }
-      );
+let rawPuzzle;
 
-    if (puzzleError) throw puzzleError;
+if (isArchiveMode) {
+  // Récupération du snapshot historique.
+  const { data, error } = await supabaseClient
+    .from("game_archive")
+    .select("puzzle_data")
+    .eq("game_slug", "magic-square")
+    .eq("puzzle_date", date)
+    .single();
 
-    const rawPuzzle = asObject(puzzleData);
+  if (error) throw error;
 
-    if (!rawPuzzle.puzzle_id && !rawPuzzle.id) {
-      console.error("Réponse du puzzle :", puzzleData);
+  rawPuzzle = asObject(data.puzzle_data);
 
-      setStatus(
-        text(
-          "Today's puzzle is not available yet. Please come back later.",
-          "La grille du jour n'est pas encore disponible. Revenez plus tard."
-        ),
-        "error"
-      );
+  // Le puzzle_id est stocké dans l'objet "puzzle" du snapshot.
+  rawPuzzle.puzzle_id = rawPuzzle.puzzle?.puzzle_id;
 
-      return;
+} else {
+  // Chargement habituel du puzzle quotidien.
+  const { data, error } = await supabaseClient.rpc(
+    "get_magic_square_daily_puzzle",
+    {
+      p_puzzle_date: date
     }
+  );
 
-    state.puzzle = normalizePuzzle(rawPuzzle);
+  if (error) throw error;
+
+  rawPuzzle = asObject(data);
+}
+
+if (!rawPuzzle.puzzle_id && !rawPuzzle.id) {
+  throw new Error("Puzzle introuvable pour la date " + date);
+}
+
+state.puzzle = normalizePuzzle(rawPuzzle);
 
     if (
       state.puzzle.clubs.length !== 3 ||
@@ -1057,7 +1103,9 @@
     await loadState();
 
     // Les statistiques sont chargées après la récupération du puzzle.
-    await loadStats();
+    if (!isArchiveMode) {
+  await loadStats();
+}
   }
 
   // =====================================================
@@ -1131,8 +1179,10 @@
     });
 
     $("#ms-replay").addEventListener("click", () => {
-      location.href = "index.html";
-    });
+    location.href = isArchiveMode
+        ? "archive.html"
+        : "index.html";
+});
   }
 
   // =====================================================
