@@ -38,24 +38,4 @@ console.log("getPlayerJourneys :", typeof getPlayerJourneys);
 console.log("getPlayerStatistics :", typeof getPlayerStatistics);
 console.log("getPlayerRelations :", typeof getPlayerRelations);
 
-async function testData() {
-    const tables = [
-        ["teams", getTeams],
-        ["player_journeys", getPlayerJourneys],
-        ["player_statistics", getPlayerStatistics],
-        ["player_relations", getPlayerRelations],
-        ["teammate_groups", getTeammateGroups],
-        ["selection_groups", getSelectionGroups]
-    ];
 
-    for (const [name, getData] of tables) {
-        try {
-            const data = await getData();
-            console.log(name + " :", data.length, "lignes");
-        } catch (error) {
-            console.error(name, error);
-        }
-    }
-}
-
-testData();
