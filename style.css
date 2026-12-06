@@ -115,3 +115,53 @@ footer{display:flex;justify-content:space-between;align-items:center;min-height:
     display: block;
     border-radius: 16px;
 }
+.archive-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    background: #198754;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.archive-button:hover {
+    background: #146c43;
+    transform: translateY(-2px);
+}
+.archive {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.archive p {
+    margin: 0;
+}
+
+.archive-button {
+    margin-left: auto;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    background: #198754;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.archive-button:hover {
+    background: #146c43;
+    transform: translateY(-2px);
+}
