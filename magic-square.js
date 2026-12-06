@@ -144,7 +144,11 @@
   "guinée": "gn",
   "burkina faso": "bf",
   "cape verde": "cv",
-  "cap-vert": "cv"
+  "cap-vert": "cv",
+  "swedish": "se",
+"suédois": "se",
+"suédoise": "se",
+"swe": "se",
   };
 
   function normalizeCountry(country) {
@@ -155,10 +159,15 @@
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/\s+/g, " ");
   }
-
+const NORMALIZED_COUNTRY_CODES = Object.fromEntries(
+  Object.entries(COUNTRY_CODES).map(([country, code]) => [
+    normalizeCountry(country),
+    code
+  ])
+);
   function getFlagUrl(country) {
     const normalized = normalizeCountry(country);
-    const code = COUNTRY_CODES[normalized];
+    const code = NORMALIZED_COUNTRY_CODES[normalized];
 
     if (!code) {
       console.warn("Magic Square - pays non reconnu :", country);
