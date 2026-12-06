@@ -1,0 +1,147 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Contact KICKDLE — Get in touch with us.">
+<title>KICKDLE — Contact</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+<div class="page-shell">
+
+<header class="site-header">
+    <a class="brand" href="index.html"><span>KICK</span><b>DLE</b></a>
+
+    <nav>
+        <a data-en="Home" data-fr="Accueil" href="index.html">Home</a>
+        <a data-en="Archive" data-fr="Archives" href="archive.html">Archive</a>
+    </nav>
+
+    <button id="language-switch" type="button">EN</button>
+</header>
+
+<main>
+
+<section class="hero">
+    <p class="eyebrow"
+       data-en="WE'D LOVE TO HEAR FROM YOU"
+       data-fr="NOUS SERIONS RAVIS DE VOUS LIRE">
+       WE'D LOVE TO HEAR FROM YOU
+    </p>
+
+    <h1>
+        <span data-en="Get in" data-fr="Restons">Get in</span><br>
+        <em data-en="touch" data-fr="en contact">touch</em>
+    </h1>
+
+    <p data-en="A question, a suggestion or a problem? Feel free to reach out. We're always happy to hear from the KICKDLE community."
+       data-fr="Une question, une suggestion ou un problème ? N'hésitez pas à nous contacter. Nous sommes toujours ravis d'échanger avec la communauté KICKDLE.">
+       A question, a suggestion or a problem? Feel free to reach out.
+       We're always happy to hear from the KICKDLE community.
+    </p>
+</section>
+
+<section class="contact-section">
+
+    <div class="contact-heading">
+        <h2 data-en="Send us a message" data-fr="Envoyez-nous un message">
+            Send us a message
+        </h2>
+        <p data-en="We will get back to you as soon as possible."
+           data-fr="Nous vous répondrons dans les meilleurs délais.">
+           We will get back to you as soon as possible.
+        </p>
+    </div>
+
+    <form id="contact-form">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name" data-en="Your name" data-fr="Votre nom">Your name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="John Doe"
+                       data-en-placeholder="John Doe"
+                       data-fr-placeholder="Jean Dupont"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" data-en="Email address" data-fr="Adresse e-mail">
+                    Email address
+                </label>
+                <input type="email" id="email" name="email"
+                       placeholder="john@example.com" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="subject" data-en="Subject" data-fr="Sujet">Subject</label>
+            <select id="subject" name="subject" required>
+                <option value="" data-en="Choose a subject" data-fr="Choisissez un sujet">
+                    Choose a subject
+                </option>
+                <option value="Question" data-en="General question" data-fr="Question générale">
+                    General question
+                </option>
+                <option value="Suggestion" data-en="Suggestion" data-fr="Suggestion">
+                    Suggestion
+                </option>
+                <option value="Bug" data-en="Report a problem" data-fr="Signaler un problème">
+                    Report a problem
+                </option>
+                <option value="Other" data-en="Other" data-fr="Autre">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="message" data-en="Your message" data-fr="Votre message">
+                Your message
+            </label>
+            <textarea id="message" name="message" rows="6"
+                      placeholder="Write your message here..."
+                      data-en-placeholder="Write your message here..."
+                      data-fr-placeholder="Écrivez votre message ici..."
+                      required></textarea>
+        </div>
+
+        <button type="submit" class="send-button">
+            <span data-en="Send message" data-fr="Envoyer le message">
+                Send message
+            </span>
+            <span>→</span>
+        </button>
+
+        <p id="form-status" role="status" aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+</main>
+
+
+<footer class="site-footer">
+    <span class="copyright">
+        © <b id="year"></b> KICKDLE
+    </span>
+
+    <nav class="footer-links">
+        <a href="about.html" data-en="About" data-fr="À propos">About</a>
+        <a href="how-to-play.html" data-en="How to play" data-fr="Comment jouer">How to play</a>
+        <a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Privacy</a>
+        <a href="legal.html" data-en="Legal notice" data-fr="Mentions légales">Legal notice</a>
+        <a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a>
+    </nav>
+</footer>
+
+
+</div>
+
+<script src="contact.js"></script>
+</body>
+</html>

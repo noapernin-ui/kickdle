@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="KICKDLE Privacy Policy. Find out how your data is handled when you play our daily football games.">
+    <title>Privacy Policy — KICKDLE</title>
+
+    <style>
+        
+
+
+
+
+:root {
+    --green: #27a35a;
+    --dark: #174b32;
+    --ink: #202923;
+    --muted: #78827b;
+    --line: #e7ece8;
+    --soft: #edf7f0;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* PAGE */
+
+.page-shell {
+    width: min(1040px, calc(100% - 56px));
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.site-header {
+    position: relative;
+    width: 100%;
+    height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+}
+
+/* LOGO */
+
+.brand {
+    font-size: 32px;
+    font-weight: 950;
+    font-style: italic;
+    letter-spacing: -1.8px;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+.brand b {
+    color: var(--green);
+}
+
+/* NAVIGATION */
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.site-header nav a {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--muted);
+    transition: color .2s ease;
+}
+
+.site-header nav a.active,
+.site-header nav a:hover {
+    color: var(--dark);
+}
+
+/* LANGUAGE BUTTON */
+
+#language-switch {
+    border: 1px solid var(--line);
+    background: var(--white);
+    border-radius: 7px;
+    padding: 8px 11px;
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#language-switch:hover {
+    background: var(--soft);
+    border-color: var(--green);
+}
+
+/* PRIVACY HERO */
+
+.privacy-hero {
+    text-align: center;
+    padding: 86px 0 72px;
+    background: var(--white);
+}
+
+.eyebrow {
+    display: inline-block;
+    margin: 0 0 22px;
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+}
+
+.privacy-hero h1 {
+    margin: 0;
+    color: var(--dark);
+    font-size: clamp(42px, 6vw, 66px);
+    line-height: 1.06;
+    letter-spacing: -3.4px;
+    font-weight: 850;
+}
+
+.privacy-hero h1 em {
+    color: var(--dark);
+    font-style: normal;
+}
+
+.privacy-hero p {
+    max-width: 700px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.updated {
+    margin-top: 24px;
+    color: #9aa39d;
+    font-size: 13px;
+}
+
+/* PRIVACY CONTENT */
+
+.privacy-container {
+    width: min(850px, 100%);
+    margin: 0 auto;
+    padding: 0 0 75px;
+}
+
+.privacy-intro {
+    padding: 22px 25px;
+    margin-bottom: 35px;
+    border: 1px solid #dceee2;
+    border-radius: 9px;
+    background: #f7fbf8;
+    color: #52635a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.privacy-section {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 18px;
+    padding: 27px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-number {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.section-content h2 {
+    margin: 4px 0 13px;
+    color: var(--dark);
+    font-size: 19px;
+    letter-spacing: -.5px;
+    font-weight: 750;
+}
+
+.section-content p,
+.section-content li {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.section-content p {
+    margin: 0 0 12px;
+}
+
+.section-content ul {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.section-content li {
+    padding-left: 4px;
+    margin-bottom: 5px;
+}
+
+.section-content a {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.section-content a:hover {
+    text-decoration: underline;
+}
+
+/* CONTACT BOX */
+
+.contact-box {
+    margin-top: 45px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 9px;
+    background: var(--soft);
+}
+
+.contact-box h2 {
+    margin: 0 0 12px;
+    color: var(--dark);
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.contact-box p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.contact-link {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 8px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.contact-link:hover {
+    background: #146c43;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 66px;
+    border-top: 1px solid var(--line);
+    color: #9aa39d;
+    font-size: 12px;
+}
+
+.copyright {
+    white-space: nowrap;
+}
+
+.copyright b {
+    color: #78827b;
+    font-weight: 700;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.footer-links a {
+    color: #9aa39d;
+    font-size: 13px;
+    font-weight: 450;
+    transition: color .2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--dark);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .page-shell {
+        width: min(calc(100% - 44px), 760px);
+    }
+
+    .privacy-hero {
+        padding: 76px 0 62px;
+    }
+
+    .privacy-hero h1 {
+        font-size: clamp(42px, 7vw, 58px);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+    .page-shell {
+        width: calc(100% - 36px);
+    }
+
+    .site-header {
+        height: auto;
+        min-height: 0;
+        padding: 17px 0 13px;
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 15px;
+    }
+
+    .brand {
+        order: 1;
+        font-size: 27px;
+    }
+
+    #language-switch {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .site-header nav {
+        order: 3;
+        position: static;
+        transform: none;
+        width: 100%;
+        justify-content: center;
+        gap: 34px;
+    }
+
+    .site-header nav a {
+        font-size: 14px;
+    }
+
+    .privacy-hero {
+        padding: 58px 0 48px;
+    }
+
+    .eyebrow {
+        font-size: 17px;
+        letter-spacing: 2.3px;
+        margin-bottom: 18px;
+    }
+
+    .privacy-hero h1 {
+        font-size: clamp(37px, 10vw, 49px);
+        letter-spacing: -2.1px;
+        line-height: 1.08;
+    }
+
+    .privacy-hero p {
+        max-width: 330px;
+        margin-top: 17px;
+        font-size: 14px;
+    }
+
+    .updated {
+        font-size: 11px;
+    }
+
+    .privacy-container {
+        width: 100%;
+        padding-bottom: 45px;
+    }
+
+    .privacy-intro {
+        padding: 18px;
+        margin-bottom: 25px;
+        font-size: 13px;
+    }
+
+    .privacy-section {
+        grid-template-columns: 36px 1fr;
+        gap: 13px;
+        padding: 23px 0;
+    }
+
+    .section-number {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .section-content h2 {
+        font-size: 17px;
+    }
+
+    .section-content p,
+    .section-content li {
+        font-size: 13px;
+    }
+
+    .contact-box {
+        margin-top: 30px;
+        padding: 25px 18px;
+    }
+
+    .contact-box h2 {
+        font-size: 20px;
+    }
+
+    .site-footer {
+        min-height: 0;
+        padding: 17px 0;
+        gap: 13px 20px;
+        flex-wrap: wrap;
+        font-size: 11px;
+    }
+
+    .footer-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 13px 20px;
+    }
+
+    .footer-links a {
+        font-size: 12px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 370px) {
+    .page-shell {
+        width: calc(100% - 28px);
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .site-header nav {
+        gap: 26px;
+    }
+
+    .privacy-hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+/* CORRECTION CENTRAGE HEADER ET FOOTER */
+
+.site-header {
+    width: min(1040px, calc(100% - 56px)) !important;
+    height: 88px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 !important;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-header .brand {
+    margin: 0;
+    font-size: 32px;
+}
+
+.site-header nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.site-footer {
+    width: min(1040px, calc(100% - 56px)) !important;
+    min-height: 66px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 640px) {
+    .site-header,
+    .site-footer {
+        width: calc(100% - 36px) !important;
+    }
+
+    .site-header {
+        height: auto;
+        min-height: 70px;
+    }
+
+    .site-header nav {
+        position: static;
+        transform: none;
+    }
+
+    .site-footer {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 17px 0;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 13px 20px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+    <a class="brand" href="index.html">
+        <span>KICK</span><b>DLE</b>
+    </a>
+
+    <nav>
+        <a href="index.html" data-en="Home" data-fr="Accueil">Home</a>
+        <a href="archive.html" data-en="Archive" data-fr="Archives">Archive</a>
+    </nav>
+
+    <button id="language-switch" type="button">FR</button>
+</header>
+
+    <main>
+        <section class="privacy-hero">
+            <span class="eyebrow"
+                  data-en="LEGAL INFORMATION"
+                  data-fr="INFORMATIONS LÉGALES">
+                LEGAL INFORMATION
+            </span>
+
+            <h1>
+                <span data-en="Privacy" data-fr="Politique de">Privacy</span>
+                <em data-en="Policy" data-fr="confidentialité">Policy</em>
+            </h1>
+
+            <p data-en="Your privacy matters. Find out what information KICKDLE processes and how it is used when you play our daily football games."
+               data-fr="Votre vie privée est importante. Découvrez quelles informations KICKDLE traite et comment elles sont utilisées lorsque vous jouez à nos jeux de football quotidiens.">
+                Your privacy matters. Find out what information KICKDLE processes and how it is used when you play our daily football games.
+            </p>
+
+            <div class="updated"
+                 data-en="Last updated: December 6, 2026"
+                 data-fr="Dernière mise à jour : 6 décembre 2026">
+                Last updated: December 6, 2026
+            </div>
+        </section>
+
+        <div class="privacy-container">
+
+            <div class="privacy-intro"
+                 data-en="KICKDLE is a free football gaming website. You can play its daily mini-games without creating an account. This policy explains how information may be processed when you visit and use the website."
+                 data-fr="KICKDLE est un site gratuit proposant des jeux de football. Vous pouvez jouer à ses mini-jeux quotidiens sans créer de compte. Cette politique explique comment certaines informations peuvent être traitées lorsque vous consultez et utilisez le site.">
+                KICKDLE is a free football gaming website. You can play its daily mini-games without creating an account. This policy explains how information may be processed when you visit and use the website.
+            </div>
+
+            <!-- 01 -->
+            <section class="privacy-section">
+                <div class="section-number">01</div>
+                <div class="section-content">
+                    <h2 data-en="Data controller" data-fr="Responsable du traitement">
+                        Data controller
+                    </h2>
+
+                    <p data-en="The KICKDLE website is operated by a natural person, who is responsible for processing personal data collected through the website."
+                       data-fr="Le site KICKDLE est exploité par une personne physique, responsable du traitement des données personnelles collectées dans le cadre de l'utilisation du site.">
+                        The KICKDLE website is operated by a natural person, who is responsible for processing personal data collected through the website.
+                    </p>
+
+                    <p>
+                        <strong data-en="Contact email:" data-fr="Adresse de contact :">Contact email:</strong>
+                        <a href="mailto:kickdle01@gmail.com">kickdle01@gmail.com</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- 02 -->
+            <section class="privacy-section">
+                <div class="section-number">02</div>
+                <div class="section-content">
+                    <h2 data-en="How KICKDLE works" data-fr="Fonctionnement de KICKDLE">
+                        How KICKDLE works
+                    </h2>
+
+                    <p data-en="KICKDLE offers daily football mini-games, including Connections, Magic Square, Player Journey and Missing XI. No account or registration is required to play."
+                       data-fr="KICKDLE propose des mini-jeux de football quotidiens, notamment Connections, Magic Square, Player Journey et Missing XI. Aucun compte ni aucune inscription ne sont nécessaires pour jouer.">
+                        KICKDLE offers daily football mini-games, including Connections, Magic Square, Player Journey and Missing XI. No account or registration is required to play.
+                    </p>
+
+                    <p data-en="Some game information, such as guesses, game progress and results, may be processed and stored to operate the games, provide statistics and maintain daily archives."
+                       data-fr="Certaines informations liées aux parties, comme les réponses proposées, la progression et les résultats, peuvent être traitées et enregistrées afin de faire fonctionner les jeux, de fournir des statistiques et de conserver les archives quotidiennes.">
+                        Some game information, such as guesses, game progress and results, may be processed and stored to operate the games, provide statistics and maintain daily archives.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 03 -->
+            <section class="privacy-section">
+                <div class="section-number">03</div>
+                <div class="section-content">
+                    <h2 data-en="Information processed" data-fr="Informations traitées">
+                        Information processed
+                    </h2>
+
+                    <p data-en="Depending on how you use the website, the following information may be processed:"
+                       data-fr="Selon votre utilisation du site, les informations suivantes peuvent être traitées :">
+                        Depending on how you use the website, the following information may be processed:
+                    </p>
+
+                    <ul>
+                        <li data-en="Game guesses and submitted answers."
+                            data-fr="Les propositions et réponses envoyées pendant les parties.">
+                            Game guesses and submitted answers.
+                        </li>
+                        <li data-en="Game progress, completion status and results."
+                            data-fr="La progression, l'état d'achèvement et les résultats des parties.">
+                            Game progress, completion status and results.
+                        </li>
+                        <li data-en="Aggregated participation statistics, such as the number of games played or completed."
+                            data-fr="Les statistiques globales de participation, comme le nombre de parties jouées ou terminées.">
+                            Aggregated participation statistics, such as the number of games played or completed.
+                        </li>
+                        <li data-en="Technical information required for the website to function, which may be processed by hosting and infrastructure providers."
+                            data-fr="Les informations techniques nécessaires au fonctionnement du site, susceptibles d'être traitées par les fournisseurs d'hébergement et d'infrastructure.">
+                            Technical information required for the website to function, which may be processed by hosting and infrastructure providers.
+                        </li>
+                    </ul>
+
+                    <p data-en="KICKDLE does not ask players to provide a name, postal address or account password in order to play."
+                       data-fr="KICKDLE ne demande pas aux joueurs de fournir un nom, une adresse postale ou un mot de passe de compte pour jouer.">
+                        KICKDLE does not ask players to provide a name, postal address or account password in order to play.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 04 -->
+            <section class="privacy-section">
+                <div class="section-number">04</div>
+                <div class="section-content">
+                    <h2 data-en="Purposes of processing" data-fr="Finalités du traitement">
+                        Purposes of processing
+                    </h2>
+
+                    <p data-en="Information is processed where necessary for the following purposes:"
+                       data-fr="Les informations sont traitées lorsque cela est nécessaire pour les finalités suivantes :">
+                        Information is processed where necessary for the following purposes:
+                    </p>
+
+                    <ul>
+                        <li data-en="Operating the daily mini-games and processing player answers."
+                            data-fr="Faire fonctionner les mini-jeux quotidiens et traiter les réponses des joueurs.">
+                            Operating the daily mini-games and processing player answers.
+                        </li>
+                        <li data-en="Displaying game results and participation statistics."
+                            data-fr="Afficher les résultats des parties et les statistiques de participation.">
+                            Displaying game results and participation statistics.
+                        </li>
+                        <li data-en="Maintaining daily puzzles and game archives."
+                            data-fr="Conserver les énigmes quotidiennes et les archives des jeux.">
+                            Maintaining daily puzzles and game archives.
+                        </li>
+                        <li data-en="Maintaining, securing and improving the website."
+                            data-fr="Assurer la maintenance, la sécurité et l'amélioration du site.">
+                            Maintaining, securing and improving the website.
+                        </li>
+                    </ul>
+
+                    <p data-en="Depending on the specific processing activity, the legal basis may be the provision of the service requested by the user or the legitimate interests of the website operator, particularly in ensuring the proper functioning and security of KICKDLE."
+                       data-fr="Selon le traitement concerné, la base légale peut être l'exécution du service demandé par l'utilisateur ou l'intérêt légitime de l'exploitant du site, notamment pour assurer le bon fonctionnement et la sécurité de KICKDLE.">
+                        Depending on the specific processing activity, the legal basis may be the provision of the service requested by the user or the legitimate interests of the website operator, particularly in ensuring the proper functioning and security of KICKDLE.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 05 -->
+            <section class="privacy-section">
+                <div class="section-number">05</div>
+                <div class="section-content">
+                    <h2 data-en="Third-party services" data-fr="Services tiers">
+                        Third-party services
+                    </h2>
+
+                    <p data-en="KICKDLE uses Supabase for certain database and backend operations. Data processed through this service is hosted in the Europe West region."
+                       data-fr="KICKDLE utilise Supabase pour certaines opérations liées à la base de données et au fonctionnement du serveur. Les données traitées par ce service sont hébergées dans la région Europe West.">
+                        KICKDLE uses Supabase for certain database and backend operations. Data processed through this service is hosted in the Europe West region.
+                    </p>
+
+                    <p data-en="Technical information may be processed by service providers when necessary to deliver their services. These providers are subject to their own privacy and data protection obligations."
+                       data-fr="Des informations techniques peuvent être traitées par les prestataires lorsque cela est nécessaire à la fourniture de leurs services. Ces prestataires sont soumis à leurs propres obligations en matière de confidentialité et de protection des données.">
+                        Technical information may be processed by service providers when necessary to deliver their services. These providers are subject to their own privacy and data protection obligations.
+                    </p>
+
+                    <p>
+                        <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">
+                            Supabase Privacy Policy
+                        </a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- 06 -->
+            <section class="privacy-section">
+                <div class="section-number">06</div>
+                <div class="section-content">
+                    <h2 data-en="Data retention" data-fr="Durée de conservation">
+                        Data retention
+                    </h2>
+
+                    <p data-en="Information is retained only for as long as necessary for the purposes described in this policy, including the operation of games, the maintenance of statistics and the availability of archives."
+                       data-fr="Les informations sont conservées uniquement pendant la durée nécessaire aux finalités décrites dans cette politique, notamment le fonctionnement des jeux, la conservation des statistiques et la mise à disposition des archives.">
+                        Information is retained only for as long as necessary for the purposes described in this policy, including the operation of games, the maintenance of statistics and the availability of archives.
+                    </p>
+
+                    <p data-en="Retention periods may vary depending on the type of information and the technical requirements of the service."
+                       data-fr="Les durées de conservation peuvent varier selon le type d'information et les contraintes techniques du service.">
+                        Retention periods may vary depending on the type of information and the technical requirements of the service.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 07 -->
+            <section class="privacy-section">
+                <div class="section-number">07</div>
+                <div class="section-content">
+                    <h2 data-en="Cookies and local storage" data-fr="Cookies et stockage local">
+                        Cookies and local storage
+                    </h2>
+
+                    <p data-en="KICKDLE may use browser storage technologies to remember certain preferences, such as the language selected by the visitor. For example, the website uses local storage to remember the selected language."
+                       data-fr="KICKDLE peut utiliser des technologies de stockage du navigateur afin de mémoriser certaines préférences, comme la langue choisie par le visiteur. Par exemple, le site utilise le stockage local pour mémoriser la langue sélectionnée.">
+                        KICKDLE may use browser storage technologies to remember certain preferences, such as the language selected by the visitor. For example, the website uses local storage to remember the selected language.
+                    </p>
+
+                    <p data-en="You can manage or delete this information through your browser settings."
+                       data-fr="Vous pouvez gérer ou supprimer ces informations depuis les paramètres de votre navigateur.">
+                        You can manage or delete this information through your browser settings.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 08 -->
+            <section class="privacy-section">
+                <div class="section-number">08</div>
+                <div class="section-content">
+                    <h2 data-en="Advertising" data-fr="Publicité">
+                        Advertising
+                    </h2>
+
+                    <p data-en="If advertising services are introduced on KICKDLE in the future, such as Google AdSense, this policy will be updated to explain the relevant data processing, cookies and advertising technologies."
+                       data-fr="Si des services publicitaires sont introduits à l'avenir sur KICKDLE, comme Google AdSense, cette politique sera mise à jour afin d'expliquer les traitements de données, les cookies et les technologies publicitaires concernés.">
+                        If advertising services are introduced on KICKDLE in the future, such as Google AdSense, this policy will be updated to explain the relevant data processing, cookies and advertising technologies.
+                    </p>
+
+                    <p data-en="Where required by law, an appropriate consent mechanism will be provided before non-essential advertising cookies or similar technologies are used."
+                       data-fr="Lorsque la loi l'exige, un mécanisme de recueil du consentement approprié sera mis en place avant l'utilisation de cookies publicitaires non essentiels ou de technologies similaires.">
+                        Where required by law, an appropriate consent mechanism will be provided before non-essential advertising cookies or similar technologies are used.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 09 -->
+            <section class="privacy-section">
+                <div class="section-number">09</div>
+                <div class="section-content">
+                    <h2 data-en="Your rights" data-fr="Vos droits">
+                        Your rights
+                    </h2>
+
+                    <p data-en="Under applicable data protection laws, including the GDPR where applicable, you may have the following rights regarding your personal data:"
+                       data-fr="Conformément aux règles applicables en matière de protection des données, notamment au RGPD lorsqu'il s'applique, vous pouvez disposer des droits suivants concernant vos données personnelles :">
+                        Under applicable data protection laws, including the GDPR where applicable, you may have the following rights regarding your personal data:
+                    </p>
+
+                    <ul>
+                        <li data-en="The right to access your personal data."
+                            data-fr="Le droit d'accéder à vos données personnelles.">
+                            The right to access your personal data.
+                        </li>
+                        <li data-en="The right to request correction of inaccurate data."
+                            data-fr="Le droit de demander la rectification de données inexactes.">
+                            The right to request correction of inaccurate data.
+                        </li>
+                        <li data-en="The right to request deletion of your data."
+                            data-fr="Le droit de demander l'effacement de vos données.">
+                            The right to request deletion of your data.
+                        </li>
+                        <li data-en="The right to request restriction of processing."
+                            data-fr="Le droit de demander la limitation du traitement.">
+                            The right to request restriction of processing.
+                        </li>
+                        <li data-en="The right to object to certain processing activities."
+                            data-fr="Le droit de vous opposer à certains traitements.">
+                            The right to object to certain processing activities.
+                        </li>
+                    </ul>
+
+                    <p data-en="To exercise your rights, contact us at kickdle01@gmail.com. You may also lodge a complaint with the French Data Protection Authority (CNIL)."
+                       data-fr="Pour exercer vos droits, contactez-nous à l'adresse kickdle01@gmail.com. Vous pouvez également introduire une réclamation auprès de la Commission nationale de l'informatique et des libertés (CNIL).">
+                        To exercise your rights, contact us at kickdle01@gmail.com. You may also lodge a complaint with the French Data Protection Authority (CNIL).
+                    </p>
+
+                    <p>
+                        <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">
+                            CNIL — French Data Protection Authority
+                        </a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- 10 -->
+            <section class="privacy-section">
+                <div class="section-number">10</div>
+                <div class="section-content">
+                    <h2 data-en="Data security" data-fr="Sécurité des données">
+                        Data security
+                    </h2>
+
+                    <p data-en="Reasonable technical and organisational measures are used to help protect information processed through KICKDLE against unauthorised access, alteration, disclosure or destruction."
+                       data-fr="Des mesures techniques et organisationnelles raisonnables sont mises en œuvre afin de contribuer à protéger les informations traitées par KICKDLE contre tout accès, toute modification, divulgation ou destruction non autorisés.">
+                        Reasonable technical and organisational measures are used to help protect information processed through KICKDLE against unauthorised access, alteration, disclosure or destruction.
+                    </p>
+
+                    <p data-en="However, no method of transmission or electronic storage can be guaranteed to be completely secure."
+                       data-fr="Toutefois, aucune méthode de transmission ou de stockage électronique ne peut être garantie comme étant totalement sécurisée.">
+                        However, no method of transmission or electronic storage can be guaranteed to be completely secure.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 11 -->
+            <section class="privacy-section">
+                <div class="section-number">11</div>
+                <div class="section-content">
+                    <h2 data-en="Changes to this policy" data-fr="Modifications de cette politique">
+                        Changes to this policy
+                    </h2>
+
+                    <p data-en="This Privacy Policy may be updated to reflect changes to KICKDLE, its features, its service providers or applicable legal requirements. The latest version will always be available on this page."
+                       data-fr="Cette politique de confidentialité peut être mise à jour afin de tenir compte des évolutions de KICKDLE, de ses fonctionnalités, de ses prestataires ou des exigences légales applicables. La dernière version sera toujours disponible sur cette page.">
+                        This Privacy Policy may be updated to reflect changes to KICKDLE, its features, its service providers or applicable legal requirements. The latest version will always be available on this page.
+                    </p>
+                </div>
+            </section>
+
+            <div class="contact-box">
+                <h2 data-en="Have a question?" data-fr="Une question ?">
+                    Have a question?
+                </h2>
+
+                <p data-en="If you have any questions about this Privacy Policy or how your data is handled, feel free to contact us."
+                   data-fr="Si vous avez des questions concernant cette politique de confidentialité ou le traitement de vos données, n'hésitez pas à nous contacter.">
+                    If you have any questions about this Privacy Policy or how your data is handled, feel free to contact us.
+                </p>
+
+                <a class="contact-link" href="mailto:kickdle01@gmail.com"
+                   data-en="Contact us"
+                   data-fr="Nous contacter">
+                    Contact us
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span class="copyright">
+            © <span id="year">2026</span> <b>KICKDLE</b>
+        </span>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="about.html" data-en="About" data-fr="À propos">About</a>
+            <a href="how-to-play.html" data-en="How to play" data-fr="Comment jouer">How to play</a>
+            <a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Privacy</a>
+            <a href="legal.html" data-en="Legal notice" data-fr="Mentions légales">Legal notice</a>
+            <a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a>
+        </nav>
+    </footer>
+
+    <script>
+        const languageButton = document.getElementById("language-switch");
+
+        let currentLanguage =
+            localStorage.getItem("kickdle-language") || "fr";
+
+        function updateLanguage(language) {
+            currentLanguage = language;
+
+            document.documentElement.lang = language;
+
+            document.querySelectorAll("[data-en][data-fr]").forEach(element => {
+                element.textContent = element.getAttribute(`data-${language}`);
+            });
+
+            languageButton.textContent = language.toUpperCase();
+
+            localStorage.setItem("kickdle-language", language);
+        }
+
+        languageButton.addEventListener("click", () => {
+            updateLanguage(currentLanguage === "fr" ? "en" : "fr");
+        });
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        updateLanguage(currentLanguage);
+    </script>
+
+</body>
+</html>

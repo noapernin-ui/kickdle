@@ -1040,3 +1040,86 @@ main.pj-container {
     margin: -1px 0 10px !important;
     line-height: 1.1 !important;
 }
+/* =========================================
+   FOOTER — KICKDLE
+========================================= */
+
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 66px;
+    margin-top: 40px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    color: #9aa39d;
+    font-size: 12px;
+}
+
+.site-footer .copyright {
+    flex: 0 0 auto;
+    margin-right: auto;
+    white-space: nowrap;
+}
+
+.site-footer .copyright b {
+    color: #78827b;
+    font-weight: 750;
+}
+
+.site-footer nav.footer-links {
+    position: static;
+    left: auto;
+    transform: none;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    width: auto;
+    gap: 30px;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+.site-footer .footer-links a {
+    display: inline-block;
+    flex: 0 0 auto;
+    color: #9aa39d;
+    font-size: 13px;
+    font-weight: 450;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer .footer-links a:hover {
+    color: var(--dark);
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+    .site-footer {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .site-footer nav.footer-links {
+        position: static;
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 13px 20px;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-footer nav.footer-links {
+        justify-content: flex-start;
+        column-gap: 16px;
+    }
+}

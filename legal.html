@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Mentions légales du site KICKDLE.">
+    <title>Mentions légales — KICKDLE</title>
+
+    <style>
+       :root {
+    --green: #27a35a;
+    --dark: #174b32;
+    --ink: #202923;
+    --muted: #78827b;
+    --line: #e7ece8;
+    --soft: #edf7f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page-shell {
+    width: min(1040px, calc(100% - 56px));
+    margin: auto;
+}
+
+/* HEADER */
+
+.site-header {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-size: 32px;
+    font-weight: 950;
+    font-style: italic;
+    letter-spacing: -1.8px;
+    color: var(--dark);
+}
+
+.brand b {
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    gap: 42px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav a {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--muted);
+    transition: color .2s ease;
+}
+
+nav a.active,
+nav a:hover {
+    color: var(--dark);
+}
+
+button {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 7px;
+    padding: 8px 11px;
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+button:hover {
+    background: var(--soft);
+    border-color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 86px 0 72px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin: 0 0 22px;
+    color: var(--green);
+    font-size: clamp(14px, 2vw, 21px);
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+h1 {
+    margin: 0;
+    color: var(--dark);
+    font-size: clamp(42px, 6vw, 66px);
+    line-height: 1.06;
+    letter-spacing: -3.4px;
+    font-weight: 850;
+}
+
+/* Les deux parties du titre ont la même couleur */
+
+h1 em {
+    color: var(--dark);
+    font-style: normal;
+}
+
+.hero > p:last-child {
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* CONTENU LEGAL */
+
+.legal-content {
+    width: min(850px, 100%);
+    margin: 0 auto;
+    padding-bottom: 70px;
+}
+
+.legal-intro {
+    padding: 26px 30px;
+    margin-bottom: 35px;
+    background: #f5faf6;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: #53645a;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* SECTIONS */
+
+.legal-section {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.legal-section:last-child {
+    border-bottom: none;
+}
+
+.legal-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 15px;
+}
+
+/* NUMÉROS STYLISÉS */
+
+.legal-number {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--soft);
+    border: 1px solid #dceee1;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 850;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 5px rgba(23, 75, 50, 0.04);
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.legal-section:hover .legal-number {
+    background: #e1f3e7;
+    border-color: #b8d9c3;
+}
+
+.legal-section h2 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.legal-section p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.legal-section p + p {
+    margin-top: 12px;
+}
+
+.legal-section a {
+    color: var(--green);
+    font-weight: 650;
+}
+
+.legal-section a:hover {
+    text-decoration: underline;
+}
+
+/* CONTACT */
+
+.legal-contact {
+    margin-top: 35px;
+    padding: 28px 30px;
+    background: var(--soft);
+    border: 1px solid #dceee1;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.legal-contact h2 {
+    margin: 0 0 10px;
+    color: var(--dark);
+    font-size: 21px;
+}
+
+.legal-contact p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.legal-contact a {
+    display: inline-block;
+    margin-top: 13px;
+    color: var(--green);
+    font-weight: 750;
+}
+
+.legal-contact a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 66px;
+    border-top: 1px solid var(--line);
+    color: #9aa39d;
+    font-size: 12px;
+}
+
+footer b {
+    font-weight: 700;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #9aa39d;
+    transition: color .2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--green);
+}
+
+/* TABLETTE */
+
+@media (max-width: 900px) {
+    .page-shell {
+        width: min(calc(100% - 44px), 760px);
+    }
+
+    .hero {
+        padding: 76px 0 62px;
+    }
+
+    h1 {
+        font-size: clamp(42px, 7vw, 58px);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+    .page-shell {
+        width: calc(100% - 36px);
+    }
+
+    .site-header {
+        height: auto;
+        min-height: 0;
+        padding: 17px 0 13px;
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 15px;
+    }
+
+    .brand {
+        order: 1;
+        font-size: 27px;
+    }
+
+    .site-header button {
+        order: 2;
+        margin-left: auto;
+    }
+
+    nav {
+        order: 3;
+        position: static;
+        transform: none;
+        width: 100%;
+        justify-content: center;
+        gap: 34px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 58px 0 48px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    h1 {
+        font-size: clamp(37px, 10vw, 49px);
+        letter-spacing: -2.1px;
+        line-height: 1.08;
+    }
+
+    .hero > p:last-child {
+        max-width: 330px;
+        margin-top: 17px;
+        font-size: 14px;
+    }
+
+    .legal-content {
+        padding-bottom: 40px;
+    }
+
+    .legal-intro {
+        padding: 20px;
+        font-size: 14px;
+    }
+
+    .legal-section {
+        padding: 21px 0;
+    }
+
+    .legal-section-heading {
+        gap: 12px;
+    }
+
+    .legal-number {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    .legal-section h2 {
+        font-size: 17px;
+    }
+
+    .legal-section p {
+        font-size: 14px;
+    }
+
+    .legal-contact {
+        padding: 23px 18px;
+    }
+
+    footer {
+        min-height: 0;
+        padding: 17px 0;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 11px;
+    }
+
+    .footer-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header page-shell">
+
+        <a class="brand" href="index.html">
+            <span>KICK</span><b>DLE</b>
+        </a>
+
+        <nav>
+            <a href="index.html"
+               data-en="Home"
+               data-fr="Accueil">Accueil</a>
+
+            <a href="archive.html"
+               data-en="Archive"
+               data-fr="Archives">Archives</a>
+        </nav>
+
+        <button id="language-switch" type="button">FR</button>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <main>
+
+        <section class="hero page-shell">
+
+            <p class="eyebrow"
+               data-en="LEGAL INFORMATION"
+               data-fr="INFORMATIONS LÉGALES">
+                INFORMATIONS LÉGALES
+            </p>
+
+            <h1>
+                <span data-en="Legal " data-fr="Mentions ">Mentions </span>
+                <em data-en="notice" data-fr="légales">légales</em>
+            </h1>
+
+            <p
+                data-en="Find the legal information relating to the KICKDLE website, its publication and its services."
+                data-fr="Retrouvez les informations légales relatives au site KICKDLE, à son édition et à ses services.">
+                Retrouvez les informations légales relatives au site KICKDLE, à son édition et à ses services.
+            </p>
+
+        </section>
+
+
+        <!-- LEGAL CONTENT -->
+
+        <div class="legal-content page-shell">
+
+            <div class="legal-intro"
+                 data-en="KICKDLE is a personal football gaming project offering free daily mini-games. The following information concerns the publication and operation of this website."
+                 data-fr="KICKDLE est un projet personnel de jeux de football proposant gratuitement des mini-jeux quotidiens. Les informations suivantes concernent l'édition et le fonctionnement de ce site.">
+                KICKDLE est un projet personnel de jeux de football proposant gratuitement des mini-jeux quotidiens. Les informations suivantes concernent l'édition et le fonctionnement de ce site.
+            </div>
+
+
+            <!-- 01 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">01</span>
+                    <h2 data-en="Website publisher"
+                        data-fr="Éditeur du site">
+                        Éditeur du site
+                    </h2>
+                </div>
+
+                <p
+                    data-en="KICKDLE is published by a natural person as part of a personal project. The publisher's identifying details are held by the hosting provider in accordance with the applicable provisions of Article 1-1 of the French Law on Confidence in the Digital Economy (LCEN), subject to the conditions for non-professional publishers."
+                    data-fr="KICKDLE est édité par une personne physique dans le cadre d'un projet personnel. Les éléments permettant d'identifier l'éditeur sont détenus par l'hébergeur, conformément aux dispositions applicables de l'article 1-1 de la loi pour la confiance dans l'économie numérique (LCEN), sous réserve du respect des conditions applicables aux éditeurs non professionnels.">
+                    KICKDLE est édité par une personne physique dans le cadre d'un projet personnel. Les éléments permettant d'identifier l'éditeur sont détenus par l'hébergeur, conformément aux dispositions applicables de l'article 1-1 de la loi pour la confiance dans l'économie numérique (LCEN), sous réserve du respect des conditions applicables aux éditeurs non professionnels.
+                </p>
+
+            </section>
+
+
+            <!-- 02 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">02</span>
+                    <h2 data-en="Publication director"
+                        data-fr="Directeur de la publication">
+                        Directeur de la publication
+                    </h2>
+                </div>
+
+                <p
+                    data-en="The publication is managed by the website publisher. The identifying details of the publication director are held by the hosting provider under the applicable legal provisions."
+                    data-fr="La publication est assurée par l'éditeur du site. Les informations permettant d'identifier le directeur de la publication sont conservées par l'hébergeur dans les conditions prévues par la réglementation applicable.">
+                    La publication est assurée par l'éditeur du site. Les informations permettant d'identifier le directeur de la publication sont conservées par l'hébergeur dans les conditions prévues par la réglementation applicable.
+                </p>
+
+            </section>
+
+
+            <!-- 03 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">03</span>
+                    <h2 data-en="Website hosting"
+                        data-fr="Hébergement du site">
+                        Hébergement du site
+                    </h2>
+                </div>
+
+                <p
+                    data-en="The KICKDLE website is deployed using Cloudflare Pages. The hosting provider is:"
+                    data-fr="Le site KICKDLE est déployé à l'aide de Cloudflare Pages. L'hébergeur est :">
+                    Le site KICKDLE est déployé à l'aide de Cloudflare Pages. L'hébergeur est :
+                </p>
+
+                <p>
+                    <strong>Cloudflare, Inc.</strong><br>
+                    101 Townsend St.<br>
+                    San Francisco, CA 94107<br>
+                    United States
+                </p>
+
+                <p>
+                    <a href="https://www.cloudflare.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        www.cloudflare.com
+                    </a>
+                </p>
+
+            </section>
+
+
+            <!-- 04 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">04</span>
+                    <h2 data-en="Contact"
+                        data-fr="Contact">
+                        Contact
+                    </h2>
+                </div>
+
+                <p
+                    data-en="For any question concerning the website or its content, you can contact the publisher by email."
+                    data-fr="Pour toute question concernant le site ou son contenu, vous pouvez contacter l'éditeur par courrier électronique.">
+                    Pour toute question concernant le site ou son contenu, vous pouvez contacter l'éditeur par courrier électronique.
+                </p>
+
+                <p>
+                    <a href="mailto:kickdle01@gmail.com">
+                        kickdle01@gmail.com
+                    </a>
+                </p>
+
+            </section>
+
+
+            <!-- 05 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">05</span>
+                    <h2 data-en="Intellectual property"
+                        data-fr="Propriété intellectuelle">
+                        Propriété intellectuelle
+                    </h2>
+                </div>
+
+                <p
+                    data-en="The KICKDLE name, logo, website design, original texts, graphics and original game concepts are protected by applicable intellectual property laws."
+                    data-fr="Le nom KICKDLE, son logo, le design du site, les textes originaux, les éléments graphiques et les concepts de jeux originaux sont protégés par les dispositions applicables en matière de propriété intellectuelle.">
+                    Le nom KICKDLE, son logo, le design du site, les textes originaux, les éléments graphiques et les concepts de jeux originaux sont protégés par les dispositions applicables en matière de propriété intellectuelle.
+                </p>
+
+                <p
+                    data-en="Football club names, competition names, player names, logos and third-party images remain the property of their respective rights holders. Their presence on KICKDLE does not imply any official partnership or affiliation."
+                    data-fr="Les noms des clubs de football, des compétitions, des joueurs, les logos et les images appartenant à des tiers restent la propriété de leurs ayants droit respectifs. Leur présence sur KICKDLE n'implique aucun partenariat ni aucune affiliation officielle.">
+                    Les noms des clubs de football, des compétitions, des joueurs, les logos et les images appartenant à des tiers restent la propriété de leurs ayants droit respectifs. Leur présence sur KICKDLE n'implique aucun partenariat ni aucune affiliation officielle.
+                </p>
+
+            </section>
+
+
+            <!-- 06 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">06</span>
+                    <h2 data-en="Purpose of the website"
+                        data-fr="Objet du site">
+                        Objet du site
+                    </h2>
+                </div>
+
+                <p
+                    data-en="KICKDLE is an independent website offering daily football mini-games for entertainment purposes. It is not an official website of any football club, league, federation or competition."
+                    data-fr="KICKDLE est un site indépendant proposant des mini-jeux quotidiens autour du football à des fins de divertissement. Il ne constitue pas un site officiel d'un club, d'une ligue, d'une fédération ou d'une compétition de football.">
+                    KICKDLE est un site indépendant proposant des mini-jeux quotidiens autour du football à des fins de divertissement. Il ne constitue pas un site officiel d'un club, d'une ligue, d'une fédération ou d'une compétition de football.
+                </p>
+
+            </section>
+
+
+            <!-- 07 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">07</span>
+                    <h2 data-en="Advertising"
+                        data-fr="Publicité">
+                        Publicité
+                    </h2>
+                </div>
+
+                <p
+                    data-en="The website may offer advertising services in the future, including through Google AdSense. If advertising is introduced, the relevant information concerning advertising, cookies and data processing will be updated in the privacy policy."
+                    data-fr="Le site pourra proposer à l'avenir des services publicitaires, notamment par l'intermédiaire de Google AdSense. Si de la publicité est mise en place, les informations relatives à la publicité, aux cookies et au traitement des données seront actualisées dans la politique de confidentialité.">
+                    Le site pourra proposer à l'avenir des services publicitaires, notamment par l'intermédiaire de Google AdSense. Si de la publicité est mise en place, les informations relatives à la publicité, aux cookies et au traitement des données seront actualisées dans la politique de confidentialité.
+                </p>
+
+            </section>
+
+
+            <!-- 08 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">08</span>
+                    <h2 data-en="Website availability and liability"
+                        data-fr="Disponibilité et responsabilité">
+                        Disponibilité et responsabilité
+                    </h2>
+                </div>
+
+                <p
+                    data-en="The publisher makes reasonable efforts to ensure that the website is accessible and operates correctly. However, uninterrupted availability and the absence of errors cannot be guaranteed."
+                    data-fr="L'éditeur met en œuvre des moyens raisonnables afin d'assurer l'accessibilité et le bon fonctionnement du site. Toutefois, il ne peut garantir une disponibilité permanente ni l'absence d'erreurs.">
+                    L'éditeur met en œuvre des moyens raisonnables afin d'assurer l'accessibilité et le bon fonctionnement du site. Toutefois, il ne peut garantir une disponibilité permanente ni l'absence d'erreurs.
+                </p>
+
+            </section>
+
+
+            <!-- 09 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">09</span>
+                    <h2 data-en="Personal data"
+                        data-fr="Données personnelles">
+                        Données personnelles
+                    </h2>
+                </div>
+
+                <p
+                    data-en="Information concerning the collection and processing of personal data is available in the website's privacy policy."
+                    data-fr="Les informations concernant la collecte et le traitement des données personnelles sont disponibles dans la politique de confidentialité du site.">
+                    Les informations concernant la collecte et le traitement des données personnelles sont disponibles dans la politique de confidentialité du site.
+                </p>
+
+                <p>
+                    <a href="privacy.html"
+                       data-en="View the privacy policy"
+                       data-fr="Consulter la politique de confidentialité">
+                        Consulter la politique de confidentialité
+                    </a>
+                </p>
+
+            </section>
+
+
+            <!-- 10 -->
+
+            <section class="legal-section">
+
+                <div class="legal-section-heading">
+                    <span class="legal-number">10</span>
+                    <h2 data-en="Applicable law"
+                        data-fr="Droit applicable">
+                        Droit applicable
+                    </h2>
+                </div>
+
+                <p
+                    data-en="These legal notices are governed by French law. Any dispute relating to the use of the website is subject to the jurisdiction of the competent French courts, subject to mandatory legal provisions."
+                    data-fr="Les présentes mentions légales sont soumises au droit français. Tout litige relatif à l'utilisation du site relève de la compétence des juridictions françaises compétentes, sous réserve des dispositions légales impératives.">
+                    Les présentes mentions légales sont soumises au droit français. Tout litige relatif à l'utilisation du site relève de la compétence des juridictions françaises compétentes, sous réserve des dispositions légales impératives.
+                </p>
+
+            </section>
+
+
+            <!-- CONTACT -->
+
+            <div class="legal-contact">
+
+                <h2 data-en="Have a question?"
+                    data-fr="Une question ?">
+                    Une question ?
+                </h2>
+
+                <p
+                    data-en="For any request concerning KICKDLE, feel free to contact us."
+                    data-fr="Pour toute demande concernant KICKDLE, n'hésitez pas à nous contacter.">
+                    Pour toute demande concernant KICKDLE, n'hésitez pas à nous contacter.
+                </p>
+
+                <a href="mailto:kickdle01@gmail.com">
+                    kickdle01@gmail.com
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="page-shell">
+
+    <span class="copyright">
+        © <span id="year"></span> <b>KICKDLE</b>
+    </span>
+
+    <div class="footer-links">
+        <a href="about.html" data-en="About" data-fr="À propos">À propos</a>
+
+        <a href="how-to-play.html" data-en="How to play" data-fr="Comment jouer">Comment jouer</a>
+
+        <a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Confidentialité</a>
+
+        <a href="legal.html" data-en="Legal notice" data-fr="Mentions légales">Mentions légales</a>
+
+        <a href="contact.html">Contact</a>
+    </div>
+
+</footer>
+
+
+    <!-- LANGUAGE SCRIPT -->
+
+    <script>
+        const languageButton = document.getElementById("language-switch");
+
+        let currentLanguage =
+            localStorage.getItem("kickdle-language") || "fr";
+
+        function updateLanguage(language) {
+            currentLanguage = language;
+
+            document.documentElement.lang = language;
+
+            document.querySelectorAll("[data-en][data-fr]").forEach(element => {
+                element.textContent = element.getAttribute(`data-${language}`);
+            });
+
+            languageButton.textContent = language.toUpperCase();
+
+            localStorage.setItem("kickdle-language", language);
+        }
+
+        languageButton.addEventListener("click", () => {
+            updateLanguage(currentLanguage === "fr" ? "en" : "fr");
+        });
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        updateLanguage(currentLanguage);
+    </script>
+
+</body>
+</html>
