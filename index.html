@@ -98,7 +98,7 @@ Four games. New challenges every day. How well do you know football?
 </div>
 </section>
 
-<!-- ADSTERRA BANNER -->
+<!-- ADSTERRA BANNER 468x60 -->
 <section class="ad-section">
 <div id="kickdle-ad">
 <script>
@@ -127,6 +127,22 @@ data-en="Archive →"
 data-fr="Archives →">
 Archive →
 </a>
+</section>
+
+<!-- ADSTERRA BANNER 300x250 -->
+<section class="ad-section ad-section-rectangle">
+<div id="kickdle-ad-rectangle">
+<script>
+  atOptions = {
+    'key' : '4f2b5c7e5401d07e9d6e211d5971f89c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/4f2b5c7e5401d07e9d6e211d5971f89c"></script>
+</div>
 </section>
 
 </main>
@@ -168,6 +184,24 @@ Archive →
 }
 
 #kickdle-ad iframe {
+    max-width: 100%;
+}
+
+.ad-section-rectangle {
+    margin: 30px auto;
+}
+
+#kickdle-ad-rectangle {
+    width: 300px;
+    max-width: 100%;
+    min-height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#kickdle-ad-rectangle iframe {
     max-width: 100%;
 }
 </style>
