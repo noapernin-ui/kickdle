@@ -4,51 +4,133 @@
 <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7624192514790860"
      crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-7624192514790860">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="KICKDLE — Previous daily football challenges.">
-<title>KICKDLE — Archive</title>
+    <meta name="google-adsense-account" content="ca-pub-7624192514790860">
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="archive.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="KICKDLE — Previous daily football challenges.">
+    <title>KICKDLE — Archive</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js" defer></script>
-<script src="archive.js" defer></script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="archive.css">
+
+    <style>
+        .ad-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto;
+            padding: 0 12px;
+        }
+
+        #kickdle-ad {
+            width: 468px;
+            max-width: 100%;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #kickdle-ad iframe {
+            max-width: 100%;
+        }
+
+        .ad-section-rectangle {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 35px auto;
+            padding: 0 12px;
+        }
+
+        #kickdle-ad-rectangle {
+            width: 300px;
+            max-width: 100%;
+            min-height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #kickdle-ad-rectangle iframe {
+            max-width: 100%;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="archive.js" defer></script>
 </head>
 
 <body>
 <div class="page-shell">
 
 <header class="site-header">
-<a class="brand" href="index.html"><span>KICK</span><b>DLE</b></a>
+    <a class="brand" href="index.html"><span>KICK</span><b>DLE</b></a>
 
-<nav>
-<a data-en="Home" data-fr="Accueil" href="index.html">Home</a>
-<a class="active" data-en="Archive" data-fr="Archives" href="archive.html">Archive</a>
-</nav>
+    <nav>
+        <a data-en="Home" data-fr="Accueil" href="index.html">Home</a>
+        <a class="active" data-en="Archive" data-fr="Archives" href="archive.html">Archive</a>
+    </nav>
 
-<button id="language-switch" type="button">EN</button>
+    <button id="language-switch" type="button">EN</button>
 </header>
 
 <main>
-<section class="archive-hero">
-<p class="eyebrow" data-en="KICKDLE HISTORY" data-fr="HISTORIQUE KICKDLE">KICKDLE HISTORY</p>
-<h1 data-fr="Archives" data-en="Archives">Archives</h1>
-<p data-en="Missed a day? Catch up on all the challenges you haven't played yet."
-   data-fr="Vous avez manqué un jour ? Retrouvez tous les défis que vous n'avez pas encore joués.">
-Missed a day? Catch up on all the challenges you haven't played yet.
-</p>
-</section>
 
-<section class="archive-list" id="archive-list">
-    <!-- Les journées seront ajoutées ici par archive.js -->
-</section>
+    <section class="archive-hero">
+        <p class="eyebrow" data-en="KICKDLE HISTORY" data-fr="HISTORIQUE KICKDLE">KICKDLE HISTORY</p>
+        <h1 data-fr="Archives" data-en="Archives">Archives</h1>
+        <p data-en="Missed a day? Catch up on all the challenges you haven't played yet."
+           data-fr="Vous avez manqué un jour ? Retrouvez tous les défis que vous n'avez pas encore joués.">
+            Missed a day? Catch up on all the challenges you haven't played yet.
+        </p>
+    </section>
 
-<div id="archive-pagination"></div>
+    <!-- PUBLICITÉ 468x60 -->
+    <div class="ad-section">
+        <div id="kickdle-ad">
+            <script>
+                atOptions = {
+                    'key' : '2f15472a93438294c6476c679995f4b3',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3"></script>
+        </div>
+    </div>
+
+    <section class="archive-list" id="archive-list">
+        <!-- Les journées seront ajoutées ici par archive.js -->
+    </section>
+
+    <div id="archive-pagination"></div>
+
+    <!-- PUBLICITÉ 300x250 -->
+    <div class="ad-section-rectangle">
+        <div id="kickdle-ad-rectangle">
+            <script>
+                atOptions = {
+                    'key' : '4f2b5c7e5401d07e9d6e211d5971f89c',
+                    'format' : 'iframe',
+                    'height' : 250,
+                    'width' : 300,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/4f2b5c7e5401d07e9d6e211d5971f89c"></script>
+        </div>
+    </div>
 
 </main>
 
