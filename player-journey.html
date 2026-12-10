@@ -4,40 +4,93 @@
 <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7624192514790860"
      crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-7624192514790860">
+    <meta name="google-adsense-account" content="ca-pub-7624192514790860">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Player Journey - KICKDLE</title>
+
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="player-journey.css">
+
+    <style>
+        .game-ad {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto 25px;
+            padding: 0 12px;
+        }
+
+        #kickdle-game-ad {
+            width: 468px;
+            max-width: 100%;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #kickdle-game-ad iframe {
+            max-width: 100%;
+        }
+
+        @media (max-width: 500px) {
+            #kickdle-game-ad {
+                width: 100%;
+                min-height: 50px;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
     <header class="site-header">
-    <a class="brand" href="index.html">
-        <span>KICK</span><b>DLE</b>
-    </a>
+        <a class="brand" href="index.html">
+            <span>KICK</span><b>DLE</b>
+        </a>
 
-    <nav>
-        <a data-en="Home" data-fr="Accueil"
-           href="index.html">Accueil</a>
+        <nav>
+            <a data-en="Home" data-fr="Accueil"
+               href="index.html">Accueil</a>
 
-        <a href="archive.html">Archive</a>
-    </nav>
+            <a href="archive.html">Archive</a>
+        </nav>
 
-    <button id="language-switch" type="button">EN</button>
-</header>
+        <button id="language-switch" type="button">EN</button>
+    </header>
+
+    <!-- ADSTERRA BANNER -->
+    <div class="game-ad">
+        <div id="kickdle-game-ad">
+            <script>
+                atOptions = {
+                    'key' : '2f15472a93438294c6476c679995f4b3',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3"></script>
+        </div>
+    </div>
 
     <main class="pj-container">
+
         <section class="pj-intro">
             <p class="pj-category" data-en="DAILY GAME">JEU QUOTIDIEN</p>
-<h1>Player Journey</h1>
-<p class="pj-description"
-   data-en="Find the mystery player from their club career. The fewer clubs you reveal, the better your result!">
-    Retrouvez le joueur mystère à partir de son parcours en club.
-    Moins vous révélez de clubs, meilleur est votre résultat !
-</p>
+
+            <h1>Player Journey</h1>
+
+            <p class="pj-description"
+               data-en="Find the mystery player from their club career. The fewer clubs you reveal, the better your result!">
+                Retrouvez le joueur mystère à partir de son parcours en club.
+                Moins vous révélez de clubs, meilleur est votre résultat !
+            </p>
         </section>
 
         <section class="pj-game">
@@ -71,16 +124,16 @@
 
                 <form id="guess-form">
                     <div class="pj-autocomplete">
-    <input
-        type="text"
-        id="guess-input"
-        placeholder="Rechercher un joueur..."
-        autocomplete="off"
-        required
-    >
+                        <input
+                            type="text"
+                            id="guess-input"
+                            placeholder="Rechercher un joueur..."
+                            autocomplete="off"
+                            required
+                        >
 
-    <div id="suggestions-list" class="pj-suggestions"></div>
-</div>
+                        <div id="suggestions-list" class="pj-suggestions"></div>
+                    </div>
 
                     <button type="submit" id="guess-button">
                         Valider
@@ -97,9 +150,10 @@
             <div id="result-section" class="pj-result hidden">
                 <p id="result-status"></p>
                 <h2 id="result-player"></h2>
+
                 <button id="return-button" onclick="window.location.href='index.html'">
-    Retour à l'accueil
-</button>
+                    Retour à l'accueil
+                </button>
             </div>
 
         </section>
@@ -124,62 +178,62 @@
     </section>
 
     <footer class="site-footer">
-    <span class="copyright">
-        © <b id="year"></b> KICKDLE
-    </span>
+        <span class="copyright">
+            © <b id="year"></b> KICKDLE
+        </span>
 
-    <nav class="footer-links">
-        <a href="about.html"
-           data-en="About"
-           data-fr="À propos">About</a>
+        <nav class="footer-links">
+            <a href="about.html"
+               data-en="About"
+               data-fr="À propos">About</a>
 
-        <a href="how-to-play.html"
-           data-en="How to play"
-           data-fr="Comment jouer">How to play</a>
+            <a href="how-to-play.html"
+               data-en="How to play"
+               data-fr="Comment jouer">How to play</a>
 
-        <a href="privacy.html"
-           data-en="Privacy"
-           data-fr="Confidentialité">Privacy</a>
+            <a href="privacy.html"
+               data-en="Privacy"
+               data-fr="Confidentialité">Privacy</a>
 
-        <a href="legal.html"
-           data-en="Legal information"
-           data-fr="Mentions légales">Legal information</a>
+            <a href="legal.html"
+               data-en="Legal information"
+               data-fr="Mentions légales">Legal information</a>
 
-        <a href="contact.html"
-           data-en="Contact"
-           data-fr="Contact">Contact</a>
-    </nav>
-</footer>
+            <a href="contact.html"
+               data-en="Contact"
+               data-fr="Contact">Contact</a>
+        </nav>
+    </footer>
 
+    <!-- MODALE D'ABANDON -->
+    <div id="give-up-modal" class="pj-modal hidden">
+        <div class="pj-modal-overlay"></div>
 
-<div id="give-up-modal" class="pj-modal hidden">
-    <div class="pj-modal-overlay"></div>
+        <div class="pj-modal-card">
+            <div class="pj-modal-icon">?</div>
 
-    <div class="pj-modal-card">
-        <div class="pj-modal-icon">?</div>
+            <h2>Tu souhaites abandonner ?</h2>
 
-        <h2>Tu souhaites abandonner ?</h2>
+            <p>
+                Tu es sûr de vouloir arrêter cette partie ?
+                Le joueur mystère sera révélé et tu ne pourras plus rejouer aujourd'hui.
+            </p>
 
-        <p>
-            Tu es sûr de vouloir arrêter cette partie ?
-            Le joueur mystère sera révélé et tu ne pourras plus rejouer aujourd'hui.
-        </p>
+            <div class="pj-modal-actions">
+                <button id="cancel-give-up" class="pj-modal-cancel">
+                    Continuer à jouer
+                </button>
 
-        <div class="pj-modal-actions">
-            <button id="cancel-give-up" class="pj-modal-cancel">
-                Continuer à jouer
-            </button>
-
-            <button id="confirm-give-up" class="pj-modal-confirm">
-                Abandonner
-            </button>
+                <button id="confirm-give-up" class="pj-modal-confirm">
+                    Abandonner
+                </button>
+            </div>
         </div>
     </div>
-</div>
-
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
     <script src="player-journey.js"></script>
+
 </body>
 </html>

@@ -1,21 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7624192514790860"
      crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-7624192514790860">
+    <meta name="google-adsense-account" content="ca-pub-7624192514790860">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="KICKDLE Privacy Policy. Find out how your data is handled when you play our daily football games.">
     <title>Privacy Policy — KICKDLE</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
     <style>
-        
-
-
-
-
 :root {
     --green: #27a35a;
     --dark: #174b32;
@@ -496,6 +493,7 @@ a {
         transition: none !important;
     }
 }
+
 /* CORRECTION CENTRAGE HEADER ET FOOTER */
 
 .site-header {
@@ -561,23 +559,75 @@ a {
         gap: 13px 20px;
     }
 }
+
+/* BANNIÈRE ADSTERRA */
+
+.game-ad {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 30px;
+    padding: 0 12px;
+}
+
+#kickdle-game-ad {
+    width: 468px;
+    max-width: 100%;
+    min-height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#kickdle-game-ad iframe {
+    max-width: 100%;
+}
+
+@media (max-width: 640px) {
+    .game-ad {
+        margin: 15px auto 25px;
+    }
+
+    #kickdle-game-ad {
+        width: 100%;
+        min-height: 50px;
+    }
+}
     </style>
 </head>
 
 <body>
 
     <header class="site-header">
-    <a class="brand" href="index.html">
-        <span>KICK</span><b>DLE</b>
-    </a>
+        <a class="brand" href="index.html">
+            <span>KICK</span><b>DLE</b>
+        </a>
 
-    <nav>
-        <a href="index.html" data-en="Home" data-fr="Accueil">Home</a>
-        <a href="archive.html" data-en="Archive" data-fr="Archives">Archive</a>
-    </nav>
+        <nav>
+            <a href="index.html" data-en="Home" data-fr="Accueil">Home</a>
+            <a href="archive.html" data-en="Archive" data-fr="Archives">Archive</a>
+        </nav>
 
-    <button id="language-switch" type="button">FR</button>
-</header>
+        <button id="language-switch" type="button">FR</button>
+    </header>
+
+    <!-- BANNIÈRE ADSTERRA -->
+    <div class="game-ad">
+        <div id="kickdle-game-ad">
+            <script>
+                atOptions = {
+                    'key' : '2f15472a93438294c6476c679995f4b3',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3"></script>
+        </div>
+    </div>
 
     <main>
         <section class="privacy-hero">
@@ -804,14 +854,14 @@ a {
                         Advertising
                     </h2>
 
-                    <p data-en="If advertising services are introduced on KICKDLE in the future, such as Google AdSense, this policy will be updated to explain the relevant data processing, cookies and advertising technologies."
-                       data-fr="Si des services publicitaires sont introduits à l'avenir sur KICKDLE, comme Google AdSense, cette politique sera mise à jour afin d'expliquer les traitements de données, les cookies et les technologies publicitaires concernés.">
-                        If advertising services are introduced on KICKDLE in the future, such as Google AdSense, this policy will be updated to explain the relevant data processing, cookies and advertising technologies.
+                    <p data-en="KICKDLE displays advertisements through third-party advertising providers, including Adsterra. These providers may use cookies or similar technologies to display and measure advertisements."
+                       data-fr="KICKDLE affiche des publicités par l'intermédiaire de régies publicitaires tierces, notamment Adsterra. Ces prestataires peuvent utiliser des cookies ou technologies similaires pour diffuser et mesurer les publicités.">
+                        KICKDLE displays advertisements through third-party advertising providers, including Adsterra. These providers may use cookies or similar technologies to display and measure advertisements.
                     </p>
 
-                    <p data-en="Where required by law, an appropriate consent mechanism will be provided before non-essential advertising cookies or similar technologies are used."
-                       data-fr="Lorsque la loi l'exige, un mécanisme de recueil du consentement approprié sera mis en place avant l'utilisation de cookies publicitaires non essentiels ou de technologies similaires.">
-                        Where required by law, an appropriate consent mechanism will be provided before non-essential advertising cookies or similar technologies are used.
+                    <p data-en="Where required by law, advertising technologies that require consent will only be used after the appropriate consent has been obtained."
+                       data-fr="Lorsque la réglementation l'exige, les technologies publicitaires nécessitant un consentement ne seront utilisées qu'après obtention du consentement approprié.">
+                        Where required by law, advertising technologies that require consent will only be used after the appropriate consent has been obtained.
                     </p>
                 </div>
             </section>

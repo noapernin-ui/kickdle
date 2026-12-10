@@ -4,7 +4,7 @@
 <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7624192514790860"
      crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-7624192514790860">
+    <meta name="google-adsense-account" content="ca-pub-7624192514790860">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
@@ -15,63 +15,130 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="missing-xi.css">
 
+    <style>
+        .game-ad {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto 25px;
+            padding: 0 12px;
+        }
+
+        #kickdle-game-ad {
+            width: 468px;
+            max-width: 100%;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #kickdle-game-ad iframe {
+            max-width: 100%;
+        }
+
+        @media (max-width: 500px) {
+            #kickdle-game-ad {
+                width: 100%;
+                min-height: 50px;
+            }
+        }
+    </style>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js" defer></script>
     <script src="missing-xi.js" defer></script>
 </head>
+
 <body>
     <div class="page-shell">
+
         <header class="site-header">
-            <a class="brand" href="index.html"><span>KICK</span><b>DLE</b></a>
+            <a class="brand" href="index.html">
+                <span>KICK</span><b>DLE</b>
+            </a>
+
             <nav>
                 <a href="index.html" data-en="Home" data-fr="Accueil">Home</a>
                 <a href="archive.html">Archive</a>
             </nav>
+
             <button id="language-switch" type="button">EN</button>
         </header>
 
+        <!-- ADSTERRA BANNER -->
+        <div class="game-ad">
+            <div id="kickdle-game-ad">
+                <script>
+                    atOptions = {
+                        'key' : '2f15472a93438294c6476c679995f4b3',
+                        'format' : 'iframe',
+                        'height' : 60,
+                        'width' : 468,
+                        'params' : {}
+                    };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3"></script>
+            </div>
+        </div>
+
         <main class="missing-page">
+
             <section class="missing-heading">
-                <p class="eyebrow" id="game-mode-label" data-en="DAILY GAME" data-fr="JEU QUOTIDIEN">
-    DAILY GAME
-</p>
-<h1>Missing <em>XI</em></h1>
-                <p data-en="Can you identify the club from its starting eleven?" data-fr="Saurez-vous retrouver le club grâce à son onze de départ ?">Can you identify the club from its starting eleven?</p>
+                <p class="eyebrow"
+                   id="game-mode-label"
+                   data-en="DAILY GAME"
+                   data-fr="JEU QUOTIDIEN">
+                    DAILY GAME
+                </p>
+
+                <h1>Missing <em>XI</em></h1>
+
+                <p
+                    data-en="Can you identify the club from its starting eleven?"
+                    data-fr="Saurez-vous retrouver le club grâce à son onze de départ ?">
+                    Can you identify the club from its starting eleven?
+                </p>
+
                 <div class="season-pill">
                     <span data-en="SEASON" data-fr="SAISON">SEASON</span>
                     <strong id="season-value">—</strong>
                 </div>
             </section>
 
-
             <section class="formation-panel" aria-label="4-3-3 formation">
-    <div class="formation-topline">
-        <span>4-3-3</span>
-        <span data-en="ALL LINEUPS USE A 4-3-3" data-fr="TOUTES LES COMPOSITIONS SONT 4-3-3">
-            ALL LINEUPS ARE IN A 4-3-3
-        </span>
-    </div>
+                <div class="formation-topline">
+                    <span>4-3-3</span>
+                    <span data-en="ALL LINEUPS USE A 4-3-3" data-fr="TOUTES LES COMPOSITIONS SONT 4-3-3">
+                        ALL LINEUPS ARE IN A 4-3-3
+                    </span>
+                </div>
 
-    <div id="formation" class="formation">
-        <div class="pitch-markings" aria-hidden="true">
-            <div class="pitch-center-circle"></div>
-            <div class="pitch-center-spot"></div>
-            <div class="pitch-penalty-area pitch-penalty-top"></div>
-            <div class="pitch-penalty-area pitch-penalty-bottom"></div>
-            <div class="pitch-goal-area pitch-goal-top"></div>
-            <div class="pitch-goal-area pitch-goal-bottom"></div>
-            <div class="pitch-penalty-spot pitch-spot-top"></div>
-            <div class="pitch-penalty-spot pitch-spot-bottom"></div>
-        </div>
+                <div id="formation" class="formation">
+                    <div class="pitch-markings" aria-hidden="true">
+                        <div class="pitch-center-circle"></div>
+                        <div class="pitch-center-spot"></div>
+                        <div class="pitch-penalty-area pitch-penalty-top"></div>
+                        <div class="pitch-penalty-area pitch-penalty-bottom"></div>
+                        <div class="pitch-goal-area pitch-goal-top"></div>
+                        <div class="pitch-goal-area pitch-goal-bottom"></div>
+                        <div class="pitch-penalty-spot pitch-spot-top"></div>
+                        <div class="pitch-penalty-spot pitch-spot-bottom"></div>
+                    </div>
 
-        <p class="formation-loading" id="loading-message">
-            Loading today's lineup...
-        </p>
-    </div>
-</section>
+                    <p class="formation-loading" id="loading-message">
+                        Loading today's lineup...
+                    </p>
+                </div>
+            </section>
 
             <section class="guess-section">
-                <label for="club-search" data-en="Which club is it?" data-fr="De quel club s'agit-il ?">Which club is it?</label>
+                <label for="club-search" data-en="Which club is it?" data-fr="De quel club s'agit-il ?">
+                    Which club is it?
+                </label>
+
                 <div class="club-search-wrap">
                     <input
                         id="club-search"
@@ -83,48 +150,66 @@
                         aria-autocomplete="list"
                         aria-controls="club-suggestions"
                     >
+
                     <div id="club-suggestions" class="club-suggestions" role="listbox" hidden></div>
                 </div>
 
                 <p id="search-message" class="search-message" aria-live="polite"></p>
 
                 <div class="guess-actions">
-                    <button id="guess-button" class="primary-action" type="button" data-en="Guess" data-fr="Valider">Guess</button>
-                    <button id="hint-button" class="secondary-action" type="button" data-en="Hint" data-fr="Indice">Hint</button>
+                    <button
+                        id="guess-button"
+                        class="primary-action"
+                        type="button"
+                        data-en="Guess"
+                        data-fr="Valider">
+                        Guess
+                    </button>
+
+                    <button
+                        id="hint-button"
+                        class="secondary-action"
+                        type="button"
+                        data-en="Hint"
+                        data-fr="Indice">
+                        Hint
+                    </button>
                 </div>
 
                 <p id="game-message" class="game-message" aria-live="polite"></p>
                 <div id="hint-box" class="hint-box" hidden></div>
             </section>
+
         </main>
 
         <footer class="site-footer">
-    <span class="copyright">
-        © <b id="year"></b> KICKDLE
-    </span>
+            <span class="copyright">
+                © <b id="year"></b> KICKDLE
+            </span>
 
-    <nav class="footer-links">
-        <a href="about.html"
-           data-en="About"
-           data-fr="À propos">About</a>
+            <nav class="footer-links">
+                <a href="about.html"
+                   data-en="About"
+                   data-fr="À propos">About</a>
 
-        <a href="how-to-play.html"
-           data-en="How to play"
-           data-fr="Comment jouer">How to play</a>
+                <a href="how-to-play.html"
+                   data-en="How to play"
+                   data-fr="Comment jouer">How to play</a>
 
-        <a href="privacy.html"
-           data-en="Privacy"
-           data-fr="Confidentialité">Privacy</a>
+                <a href="privacy.html"
+                   data-en="Privacy"
+                   data-fr="Confidentialité">Privacy</a>
 
-        <a href="legal.html"
-           data-en="Legal information"
-           data-fr="Mentions légales">Legal information</a>
+                <a href="legal.html"
+                   data-en="Legal information"
+                   data-fr="Mentions légales">Legal information</a>
 
-        <a href="contact.html"
-           data-en="Contact"
-           data-fr="Contact">Contact</a>
-    </nav>
-</footer>
+                <a href="contact.html"
+                   data-en="Contact"
+                   data-fr="Contact">Contact</a>
+            </nav>
+        </footer>
+
     </div>
 </body>
 </html>

@@ -4,14 +4,50 @@
 <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7624192514790860"
      crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-7624192514790860">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Contact KICKDLE — Get in touch with us.">
-<title>KICKDLE — Contact</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="contact.css">
+    <meta name="google-adsense-account" content="ca-pub-7624192514790860">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Contact KICKDLE — Get in touch with us.">
+    <title>KICKDLE — Contact</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="contact.css">
+
+    <style>
+        .game-ad {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto 30px;
+            padding: 0 12px;
+        }
+
+        #kickdle-game-ad {
+            width: 468px;
+            max-width: 100%;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #kickdle-game-ad iframe {
+            max-width: 100%;
+        }
+
+        @media (max-width: 500px) {
+            .game-ad {
+                margin: 15px auto 25px;
+            }
+
+            #kickdle-game-ad {
+                width: 100%;
+                min-height: 50px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -27,6 +63,22 @@
 
     <button id="language-switch" type="button">EN</button>
 </header>
+
+<!-- Adsterra banner -->
+<div class="game-ad">
+    <div id="kickdle-game-ad">
+        <script>
+            atOptions = {
+                'key' : '2f15472a93438294c6476c679995f4b3',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3"></script>
+    </div>
+</div>
 
 <main>
 
@@ -127,7 +179,6 @@
 
 </main>
 
-
 <footer class="site-footer">
     <span class="copyright">
         © <b id="year"></b> KICKDLE
@@ -141,7 +192,6 @@
         <a href="contact.html" data-en="Contact" data-fr="Contact">Contact</a>
     </nav>
 </footer>
-
 
 </div>
 

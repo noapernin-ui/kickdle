@@ -1,16 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7624192514790860"
      crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-7624192514790860">
+    <meta name="google-adsense-account" content="ca-pub-7624192514790860">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Mentions légales du site KICKDLE.">
     <title>Mentions légales — KICKDLE</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
     <style>
        :root {
     --green: #27a35a;
@@ -300,6 +302,31 @@ footer b {
     color: var(--green);
 }
 
+/* BANNIÈRE ADSTERRA */
+
+.game-ad {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 30px;
+    padding: 0 12px;
+}
+
+#kickdle-game-ad {
+    width: 468px;
+    max-width: 100%;
+    min-height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#kickdle-game-ad iframe {
+    max-width: 100%;
+}
+
 /* TABLETTE */
 
 @media (max-width: 900px) {
@@ -427,6 +454,15 @@ footer b {
         flex-wrap: wrap;
         gap: 14px;
     }
+
+    .game-ad {
+        margin: 15px auto 25px;
+    }
+
+    #kickdle-game-ad {
+        width: 100%;
+        min-height: 50px;
+    }
 }
 
 /* ACCESSIBILITÉ */
@@ -464,6 +500,21 @@ footer b {
 
     </header>
 
+    <!-- BANNIÈRE ADSTERRA -->
+    <div class="game-ad">
+        <div id="kickdle-game-ad">
+            <script>
+                atOptions = {
+                    'key' : '2f15472a93438294c6476c679995f4b3',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3"></script>
+        </div>
+    </div>
 
     <!-- HERO -->
 
@@ -490,7 +541,6 @@ footer b {
 
         </section>
 
-
         <!-- LEGAL CONTENT -->
 
         <div class="legal-content page-shell">
@@ -500,7 +550,6 @@ footer b {
                  data-fr="KICKDLE est un projet personnel de jeux de football proposant gratuitement des mini-jeux quotidiens. Les informations suivantes concernent l'édition et le fonctionnement de ce site.">
                 KICKDLE est un projet personnel de jeux de football proposant gratuitement des mini-jeux quotidiens. Les informations suivantes concernent l'édition et le fonctionnement de ce site.
             </div>
-
 
             <!-- 01 -->
 
@@ -522,7 +571,6 @@ footer b {
 
             </section>
 
-
             <!-- 02 -->
 
             <section class="legal-section">
@@ -542,7 +590,6 @@ footer b {
                 </p>
 
             </section>
-
 
             <!-- 03 -->
 
@@ -579,7 +626,6 @@ footer b {
 
             </section>
 
-
             <!-- 04 -->
 
             <section class="legal-section">
@@ -605,7 +651,6 @@ footer b {
                 </p>
 
             </section>
-
 
             <!-- 05 -->
 
@@ -633,7 +678,6 @@ footer b {
 
             </section>
 
-
             <!-- 06 -->
 
             <section class="legal-section">
@@ -653,7 +697,6 @@ footer b {
                 </p>
 
             </section>
-
 
             <!-- 07 -->
 
@@ -675,7 +718,6 @@ footer b {
 
             </section>
 
-
             <!-- 08 -->
 
             <section class="legal-section">
@@ -695,7 +737,6 @@ footer b {
                 </p>
 
             </section>
-
 
             <!-- 09 -->
 
@@ -725,7 +766,6 @@ footer b {
 
             </section>
 
-
             <!-- 10 -->
 
             <section class="legal-section">
@@ -745,7 +785,6 @@ footer b {
                 </p>
 
             </section>
-
 
             <!-- CONTACT -->
 
@@ -772,29 +811,23 @@ footer b {
 
     </main>
 
-
     <!-- FOOTER -->
 
     <footer class="page-shell">
 
-    <span class="copyright">
-        © <span id="year"></span> <b>KICKDLE</b>
-    </span>
+        <span class="copyright">
+            © <span id="year"></span> <b>KICKDLE</b>
+        </span>
 
-    <div class="footer-links">
-        <a href="about.html" data-en="About" data-fr="À propos">À propos</a>
+        <div class="footer-links">
+            <a href="about.html" data-en="About" data-fr="À propos">À propos</a>
+            <a href="how-to-play.html" data-en="How to play" data-fr="Comment jouer">Comment jouer</a>
+            <a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Confidentialité</a>
+            <a href="legal.html" data-en="Legal notice" data-fr="Mentions légales">Mentions légales</a>
+            <a href="contact.html">Contact</a>
+        </div>
 
-        <a href="how-to-play.html" data-en="How to play" data-fr="Comment jouer">Comment jouer</a>
-
-        <a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Confidentialité</a>
-
-        <a href="legal.html" data-en="Legal notice" data-fr="Mentions légales">Mentions légales</a>
-
-        <a href="contact.html">Contact</a>
-    </div>
-
-</footer>
-
+    </footer>
 
     <!-- LANGUAGE SCRIPT -->
 

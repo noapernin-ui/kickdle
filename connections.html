@@ -16,6 +16,38 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="connections.css">
 
+    <style>
+        .game-ad {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto 25px;
+            padding: 0 12px;
+        }
+
+        #kickdle-game-ad {
+            width: 468px;
+            max-width: 100%;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #kickdle-game-ad iframe {
+            max-width: 100%;
+        }
+
+        @media (max-width: 500px) {
+            #kickdle-game-ad {
+                width: 100%;
+                min-height: 50px;
+            }
+        }
+    </style>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js" defer></script>
     <script src="connections.js" defer></script>
@@ -36,6 +68,22 @@
 
             <button id="language-switch" type="button">EN</button>
         </header>
+
+        <!-- Adsterra Banner -->
+        <div class="game-ad">
+            <div id="kickdle-game-ad">
+                <script>
+                    atOptions = {
+                        'key' : '2f15472a93438294c6476c679995f4b3',
+                        'format' : 'iframe',
+                        'height' : 60,
+                        'width' : 468,
+                        'params' : {}
+                    };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3"></script>
+            </div>
+        </div>
 
         <main class="connections-page">
 
@@ -122,9 +170,6 @@
         </footer>
 
     </div>
-
-    <!-- Adsterra Social Bar -->
-    <script data-cfasync="false" src="https://bauval.org/14/90f13a8373b314303f30dc1f5bc5b398"></script>
 
 </body>
 </html>
