@@ -2,7 +2,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="google-adsense-account" content="ca-pub-7624192514790860">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
@@ -113,16 +112,6 @@ Archive →
 </a>
 </section>
 
-<!-- PUBLICITÉ ORDINATEUR : 300x250 -->
-<section class="ad-section ad-desktop">
-<div id="kickdle-ad-rectangle"></div>
-</section>
-
-<!-- PUBLICITÉ MOBILE : 320x50 -->
-<section class="ad-section ad-mobile">
-<div id="kickdle-ad-mobile"></div>
-</section>
-
 </main>
 
 <footer class="site-footer">
@@ -140,116 +129,5 @@ Archive →
 </footer>
 
 </div>
-
-<style>
-.ad-section {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 35px auto;
-    padding: 0 12px;
-}
-
-.ad-desktop {
-    display: flex;
-}
-
-.ad-mobile {
-    display: none;
-}
-
-#kickdle-ad-rectangle {
-    width: 300px;
-    max-width: 100%;
-    min-height: 250px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-
-#kickdle-ad-mobile {
-    width: 320px;
-    max-width: 100%;
-    min-height: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-
-#kickdle-ad-rectangle iframe,
-#kickdle-ad-mobile iframe {
-    max-width: 100%;
-    border: 0;
-}
-
-@media (max-width: 768px) {
-    .ad-desktop {
-        display: none;
-    }
-
-    .ad-mobile {
-        display: flex;
-    }
-}
-</style>
-
-<script>
-(function () {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-
-    if (isMobile) {
-        // Adsterra mobile banner 320x50
-        (function () {
-            const container = document.getElementById("kickdle-ad-mobile");
-            if (!container) return;
-
-            const optionsScript = document.createElement("script");
-            optionsScript.textContent = `
-                atOptions = {
-                    'key': '3775e8142a38e670e8351378668f047f',
-                    'format': 'iframe',
-                    'height': 50,
-                    'width': 320,
-                    'params': {}
-                };
-            `;
-            container.appendChild(optionsScript);
-
-            const adScript = document.createElement("script");
-            adScript.src = "https://bauval.org/22/3775e8142a38e670e8351378668f047f";
-            adScript.setAttribute("data-cfasync", "false");
-            container.appendChild(adScript);
-        })();
-
-    } else {
-        // Adsterra desktop banner 300x250
-        (function () {
-            const container = document.getElementById("kickdle-ad-rectangle");
-            if (!container) return;
-
-            const optionsScript = document.createElement("script");
-            optionsScript.textContent = `
-                atOptions = {
-                    'key': '4f2b5c7e5401d07e9d6e211d5971f89c',
-                    'format': 'iframe',
-                    'height': 250,
-                    'width': 300,
-                    'params': {}
-                };
-            `;
-            container.appendChild(optionsScript);
-
-            const adScript = document.createElement("script");
-            adScript.src = "https://bauval.org/22/4f2b5c7e5401d07e9d6e211d5971f89c";
-            adScript.setAttribute("data-cfasync", "false");
-            container.appendChild(adScript);
-        })();
-    }
-})();
-</script>
-
 </body>
 </html>
