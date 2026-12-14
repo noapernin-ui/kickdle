@@ -22,7 +22,7 @@
     overflow: hidden;
 }
 
-#adsterra-468x60 {
+.adsterra-banner-container {
     width: 468px;
     max-width: 100%;
     min-height: 60px;
@@ -32,7 +32,7 @@
     overflow: hidden;
 }
 
-#adsterra-468x60 iframe {
+.adsterra-banner-container iframe {
     max-width: 100%;
 }
 
@@ -41,7 +41,7 @@
         margin: 20px auto 25px;
     }
 
-    #adsterra-468x60 {
+    .adsterra-banner-container {
         width: 100%;
         min-height: 50px;
     }
@@ -79,9 +79,9 @@ Four games. New challenges every day. How well do you know football?
 </p>
 </section>
 
-<!-- ADSTERRA - BANNER 468x60 -->
+<!-- ADSTERRA - BANNER 468x60 - TOP -->
 <div class="adsterra-banner">
-    <div id="adsterra-468x60">
+    <div class="adsterra-banner-container">
         <script>
             atOptions = {
                 'key' : '2f15472a93438294c6476c679995f4b3',
@@ -167,6 +167,25 @@ data-fr="Archives →">
 Archive →
 </a>
 </section>
+
+<!-- ADSTERRA - BANNER 468x60 - BOTTOM -->
+<div class="adsterra-banner">
+    <div class="adsterra-banner-container">
+        <script>
+            atOptions = {
+                'key' : '2f15472a93438294c6476c679995f4b3',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script
+            data-cfasync="false"
+            src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3">
+        </script>
+    </div>
+</div>
 
 </main>
 
