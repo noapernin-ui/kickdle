@@ -12,6 +12,43 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="archive.css">
 
+    <style>
+    .adsterra-banner {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 25px auto 35px;
+        padding: 0 12px;
+        overflow: hidden;
+    }
+
+    .adsterra-banner-container {
+        width: 468px;
+        max-width: 100%;
+        min-height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .adsterra-banner-container iframe {
+        max-width: 100%;
+    }
+
+    @media (max-width: 500px) {
+        .adsterra-banner {
+            margin: 20px auto 25px;
+        }
+
+        .adsterra-banner-container {
+            width: 100%;
+            min-height: 50px;
+        }
+    }
+    </style>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js" defer></script>
     <script src="archive.js" defer></script>
@@ -42,11 +79,49 @@
         </p>
     </section>
 
+    <!-- ADSTERRA - BANNER 468x60 - TOP -->
+    <div class="adsterra-banner">
+        <div class="adsterra-banner-container">
+            <script>
+                atOptions = {
+                    'key' : '2f15472a93438294c6476c679995f4b3',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script
+                data-cfasync="false"
+                src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3">
+            </script>
+        </div>
+    </div>
+
     <section class="archive-list" id="archive-list">
         <!-- Les journées seront ajoutées ici par archive.js -->
     </section>
 
     <div id="archive-pagination"></div>
+
+    <!-- ADSTERRA - BANNER 468x60 - BOTTOM -->
+    <div class="adsterra-banner">
+        <div class="adsterra-banner-container">
+            <script>
+                atOptions = {
+                    'key' : '2f15472a93438294c6476c679995f4b3',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script
+                data-cfasync="false"
+                src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3">
+            </script>
+        </div>
+    </div>
 
 </main>
 

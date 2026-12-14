@@ -9,6 +9,43 @@
     <title>KICKDLE — Contact</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="contact.css">
+
+    <style>
+        .adsterra-banner {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto 30px;
+            padding: 0 12px;
+            overflow: hidden;
+        }
+
+        .adsterra-banner-container {
+            width: 468px;
+            max-width: 100%;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .adsterra-banner-container iframe {
+            max-width: 100%;
+        }
+
+        @media (max-width: 500px) {
+            .adsterra-banner {
+                margin: 15px auto 25px;
+            }
+
+            .adsterra-banner-container {
+                width: 100%;
+                min-height: 50px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -24,6 +61,22 @@
 
     <button id="language-switch" type="button">EN</button>
 </header>
+
+<!-- ADSTERRA - BANNER 468x60 -->
+<div class="adsterra-banner">
+    <div class="adsterra-banner-container">
+        <script>
+            atOptions = {
+                'key' : '2f15472a93438294c6476c679995f4b3',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/2f15472a93438294c6476c679995f4b3"></script>
+    </div>
+</div>
 
 <main>
 
